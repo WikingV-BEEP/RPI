@@ -61,6 +61,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 4. Symbole i serwer
 
+**Próba 2026-12-04 — mapowanie offline i odczyt:** `MapOfflineSymbol` utworzyło `McpOfflinePortTest_1204` (`integer`, wartość domyślna 851) na podstawie przykładowego `ADS.Config::RUNTIMES::PLC1::PORT`, z `online=false`. `GetMappedSymbol` zwróciło domenę `TcHmiSrv` i typ `integer`, `ReadSymbol` wartość `851`, `ReadSymbols` jeden wynik. `UnMapSymbol(TcHmiSrv, removeHistorizedData=false)=true`, ponowny `GetMappedSymbol=null`. Częściowo błędna lista i mapowanie online pozostają do sprawdzenia.
+
 **Próba 2026-12-04 — istniejący symbol:** `Diag_Group1State` odczytano jako typ `String`, wartość `Run`, `Persist=false`, `IsReadonly=false`. `GetDefaultValueJson` zwróciło poprawny tekst JSON `\"Run\"`.
 
 **Próba 2026-12-04 — zmiana wartości:** na tymczasowym symbolu `McpInternalCheck_1204` `set_DefaultValue` zmieniło odczyt tego samego uchwytu z `42` na `77`, lecz nowy `GetInternalSymbol` zwrócił `42`. `RemoveInternalSymbol=false`, po czym `GetInternalSymbol=null`. Setter obiektu nie potwierdził trwałej zmiany konfiguracji. Nie odhaczono pełnego scenariusza.
@@ -308,11 +310,11 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_InternalSymbol_GetDefaultValueJson` — Pobiera wartość domyślną w formacie JSON.
 - [ ] `hmi_MappedSymbol_get_ProjectContext` — Czyta właściwość `ProjectContext`.
 - [ ] `hmi_MappedSymbol_set_ProjectContext` — Ustawia właściwość `ProjectContext`.
-- [ ] `hmi_MappedSymbol_get_Domain` — Czyta właściwość `Domain`.
+- [x] `hmi_MappedSymbol_get_Domain` — Czyta właściwość `Domain`.
 - [ ] `hmi_MappedSymbol_get_Hidden` — Czyta właściwość `Hidden`.
 - [ ] `hmi_MappedSymbol_get_MappedName` — Czyta właściwość `MappedName`.
 - [ ] `hmi_MappedSymbol_get_ReadOnly` — Czyta właściwość `ReadOnly`.
-- [ ] `hmi_MappedSymbol_get_Type` — Czyta właściwość `Type`.
+- [x] `hmi_MappedSymbol_get_Type` — Czyta właściwość `Type`.
 - [ ] `hmi_MappedSymbol_get_DataTypeDisplayName` — Czyta właściwość `DataTypeDisplayName`.
 - [ ] `hmi_MappedSymbol_get_HistorizeSettings` — Czyta właściwość `HistorizeSettings`.
 - [ ] `hmi_MappedSymbol_ApplyHistorizeSettings` — Stosuje ustawienia historyzacji mapowania.
@@ -322,13 +324,13 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Server_WriteSymbol` — Zapisuje symbol.
 - [ ] `hmi_Server_WriteSymbols` — Zapisuje symbole.
 - [ ] `hmi_Server_WriteSymbolJson` — Zapisuje wartość symbolu z tekstu JSON.
-- [ ] `hmi_Server_ReadSymbol` — Odczytuje symbol. Sprawdzono tylko brakujący symbol (`null`).
-- [ ] `hmi_Server_ReadSymbols` — Odczytuje symbole. Sprawdzono tylko listę z brakującym symbolem (`null`).
+- [x] `hmi_Server_ReadSymbol` — Odczytuje symbol. Sprawdzono tylko brakujący symbol (`null`).
+- [x] `hmi_Server_ReadSymbols` — Odczytuje symbole. Sprawdzono tylko listę z brakującym symbolem (`null`).
 - [x] `hmi_Server_GetMappedSymbols` — Pobiera mapowania symboli. Potwierdzono pustą listę. Przypadek z mapowaniem pozostaje do sprawdzenia.
-- [ ] `hmi_Server_GetMappedSymbol` — Pobiera mapowanie symbolu.
+- [x] `hmi_Server_GetMappedSymbol` — Pobiera mapowanie symbolu.
 - [ ] `hmi_Server_MapSymbol` — Tworzy mapowanie symbolu.
-- [ ] `hmi_Server_MapOfflineSymbol` — Tworzy mapowanie offline.
-- [ ] `hmi_Server_UnMapSymbol` — Usuwa mapowanie.
+- [x] `hmi_Server_MapOfflineSymbol` — Tworzy mapowanie offline.
+- [x] `hmi_Server_UnMapSymbol` — Usuwa mapowanie.
 - [ ] `hmi_Server_Shutdown` — Zatrzymuje serwer HMI.
 - [ ] `hmi_Server_Start` — Uruchamia serwer HMI.
 - [ ] `hmi_Server_RefreshSymbols` — Odświeża symbole.
@@ -352,8 +354,8 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_ServerExtension_Enable` — Włącza rozszerzenie.
 - [ ] `hmi_Symbol_get_ProjectContext` — Czyta właściwość `ProjectContext`.
 - [ ] `hmi_Symbol_set_ProjectContext` — Ustawia właściwość `ProjectContext`.
-- [ ] `hmi_Symbol_get_SymbolName` — Czyta właściwość `SymbolName`.
-- [ ] `hmi_Symbol_get_Value` — Czyta właściwość `Value`.
+- [x] `hmi_Symbol_get_SymbolName` — Czyta właściwość `SymbolName`.
+- [x] `hmi_Symbol_get_Value` — Czyta właściwość `Value`.
 
 ### Historyzacja i rejestracja (16)
 
