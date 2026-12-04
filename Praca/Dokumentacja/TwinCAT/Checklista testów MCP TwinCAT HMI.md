@@ -23,6 +23,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Odczyty 2026-12-04:** Automation.Version=1, PID=24568; `IsPublishRunning=false`; dwa źródła NuGet. `Childs` zwróciło 16 elementów z możliwymi do odczytu nazwami, przy `ChildCount=17`. `LookupChild`, `get_DteProjectItem` i `GetHmiFile` wykorzystano do odczytu i kontrolowanego przywrócenia konfiguracji; `GetAllIdentifiers` odczytało 42 identyfikatory widoku diagnostycznego.
+
 **Próba 2026-12-04 — właściwości i usuwanie symbolu:** dla tymczasowego symbolu settery `Persist` i `IsReadonly` zmieniły wartości odczytywane z obiektu. Ponowne `AddInternalSymbol` nie zaktualizowało poprzedniego wpisu; potrzebne były dwa wywołania usuwania, oba zwróciły `false`, choć ostatecznie symbol zniknął. Odczyt konfiguracji z dysku potwierdził brak symbolu testowego; 15 symbolów `Diag_*` i 27 `Dashboard_*` pozostało. Nie potwierdzono trwałego zapisu zmian setterów.
 
 **Próba 2026-12-04 — ChangeLocale:** powtórzenie z `de` nie zgłosiło wyjątku, ale `GetConfigValue(Locale)` nadal zwróciło `client`. Przywrócono wartość początkową `client`. Odczyt i znaczenie zmiany wymagają dalszej diagnozy.
@@ -121,12 +123,12 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_sessions` — Wylicza widoczne instancje IDE i ścieżki otwartych rozwiązań.
 - [x] `hmi_structure` — Czyta drzewo projektów i elementów DTE do 32 poziomów potomnych.
 - [x] `hmi_connect` — Pobiera główny interfejs automatyzacji wybranej sesji.
-- [ ] `hmi_Automation_get_Version` — Czyta właściwość `Version`.
+- [x] `hmi_Automation_get_Version` — Czyta właściwość `Version`.
 - [ ] `hmi_Automation_set_Version` — Ustawia właściwość `Version`.
 - [ ] `hmi_Automation_SuppressUi` — Ustawia tłumienie interfejsu Engineering.
 - [x] `hmi_Automation_SaveAllFiles` — Zapisuje wszystkie pliki sesji.
 - [ ] `hmi_Automation_CloseSolution` — Zamyka rozwiązanie.
-- [ ] `hmi_Automation_GetProcessId` — Pobiera PID procesu Engineering.
+- [x] `hmi_Automation_GetProcessId` — Pobiera PID procesu Engineering.
 - [x] `hmi_Automation_GetProjects` — Pobiera projekty rozwiązania przez DTE.
 - [x] `hmi_Automation_GetHmiProjects` — Pobiera projekty HMI rozwiązania.
 - [ ] `hmi_Automation_CreateProject` — Tworzy projekt.
@@ -134,13 +136,13 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Automation_ShowToolWindow` — Otwiera wskazane okno Engineering.
 - [ ] `hmi_Automation_GetHmiProject` — Pobiera projekt HMI.
 - [ ] `hmi_Automation_GetHmiProject_2` — Pobiera projekt HMI.
-- [ ] `hmi_Automation_GetHmiFile` — Pobiera plik HMI.
+- [x] `hmi_Automation_GetHmiFile` — Pobiera plik HMI.
 - [ ] `hmi_AutomationError_get_LastError` — Czyta właściwość `LastError`.
 - [ ] `hmi_AutomationError_get_ErrorCode` — Czyta właściwość `ErrorCode`.
 - [ ] `hmi_Base_get_ProjectContext` — Czyta właściwość `ProjectContext`.
 - [ ] `hmi_Base_set_ProjectContext` — Ustawia właściwość `ProjectContext`.
 - [ ] `hmi_Base_get_DteProject` — Czyta właściwość `DteProject`.
-- [ ] `hmi_Base_get_DteProjectItem` — Czyta właściwość `DteProjectItem`.
+- [x] `hmi_Base_get_DteProjectItem` — Czyta właściwość `DteProjectItem`.
 - [ ] `hmi_Base_set_DteProjectItem` — Ustawia właściwość `DteProjectItem`.
 - [ ] `hmi_Error_get_LastError` — Czyta właściwość `LastError`.
 - [ ] `hmi_ProjectInformation_get_Owner` — Czyta właściwość `Owner`.
@@ -155,7 +157,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_HmiTemplatesUtils_GetFileExtension` — Pobiera rozszerzenie pliku szablonu.
 - [x] `hmi_File_GetSource` — Pobiera tekst źródłowy pliku.
 - [x] `hmi_File_SetSource` — Ustawia tekst źródłowy pliku.
-- [ ] `hmi_File_GetAllIdentifiers` — Pobiera identyfikatory kontrolek w pliku.
+- [x] `hmi_File_GetAllIdentifiers` — Pobiera identyfikatory kontrolek w pliku.
 - [x] `hmi_File_GetChildIdentifiers` — Pobiera identyfikatory bezpośrednich dzieci.
 - [x] `hmi_File_GetControl` — Pobiera kontrolkę. Dotychczasowa próba zwróciła `null`.
 - [x] `hmi_File_AddControl` — Dodaje kontrolkę.
@@ -171,10 +173,10 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_Item_set_Name` — Ustawia właściwość `Name`.
 - [x] `hmi_Item_get_PathName` — Czyta właściwość `PathName`.
 - [x] `hmi_Item_get_Parent` — Czyta właściwość `Parent`.
-- [ ] `hmi_Item_get_ChildCount` — Czyta właściwość `ChildCount`.
-- [ ] `hmi_Item_get_Childs` — Czyta właściwość `Childs`.
+- [ ] `hmi_Item_get_ChildCount` — Czyta właściwość `ChildCount`. **2026-12-04:** dwukrotnie 17 dla projektu, podczas gdy `Childs` zwróciło 16 nazwanych elementów. Przyczyna rozbieżności nieustalona.
+- [x] `hmi_Item_get_Childs` — Czyta właściwość `Childs`.
 - [x] `hmi_Item_Remove` — Usuwa wskazany element lub wpis.
-- [ ] `hmi_Item_LookupChild` — Wyszukuje element potomny.
+- [x] `hmi_Item_LookupChild` — Wyszukuje element potomny.
 - [x] `hmi_Item_AddFolder` — Dodaje folder.
 - [ ] `hmi_Item_AddItem` — Dodaje element z szablonu.
 - [x] `hmi_Item_AddItem_2` — Dodaje element z szablonu.
@@ -226,7 +228,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_Publish` — Rozpoczyna publikację przy użyciu profilu.
 - [ ] `hmi_Project_Publish_2` — Rozpoczyna publikację przy użyciu profilu.
 - [ ] `hmi_Project_GetPublishResult` — Pobiera wynik publikacji.
-- [ ] `hmi_Project_GetNuGetSources` — Pobiera źródła NuGet projektu.
+- [x] `hmi_Project_GetNuGetSources` — Pobiera źródła NuGet projektu.
 - [ ] `hmi_Project_AddNuGetPackage` — Dodaje pakiet NuGet.
 - [ ] `hmi_Project_RemoveNuGetPackage` — Usuwa pakiet NuGet.
 - [x] `hmi_Project_AddLocalizationEntry` — Dodaje wpis lokalizacji.
@@ -244,7 +246,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_ChangeWebsocketSystemTimeout` — Zmienia systemowy limit czasu WebSocket.
 - [ ] `hmi_Project_ChangeLoginPage` — Zmienia stronę logowania.
 - [x] `hmi_Project_GetProjectInformation` — Pobiera informacje o projekcie.
-- [ ] `hmi_Project_IsPublishRunning` — Sprawdza, czy publikacja trwa.
+- [x] `hmi_Project_IsPublishRunning` — Sprawdza, czy publikacja trwa.
 - [ ] `hmi_Project_Rename` — Zmienia nazwę projektu.
 - [ ] `hmi_Project_GetServerInterface` — Udostępnia interfejs `Server`.
 - [x] `hmi_Project_GetPermissionInterface` — Udostępnia interfejs `Permission`.
