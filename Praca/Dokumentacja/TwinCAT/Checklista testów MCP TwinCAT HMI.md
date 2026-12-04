@@ -63,6 +63,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 5. Pozostałe obszary i odporność
 
+**Próba 2026-12-04 — walidacja profilu:** tymczasowy obiekt profilu otrzymał adres lokalnego serwera, użytkownika i hasło. Odczyt adresu i użytkownika był zgodny, a argument hasła był obecny w procesie. `IsValidPublishProfile_2` zwróciło `false`. `LastError` zawierał `ArgumentNullException` dla parametru `password`; przyczyna i pochodzenie błędu wymagają dalszego ustalenia. Niezależne logowanie WebSocket do serwera i żądanie HTTP z sesją zakończyły się kodem 200. Publikacji nie wykonywano.
+
 **Próba 2026-12-04 — lokalizacja:** `AddLocalizationEntry` dodało testowy klucz do plików `en` i `de`, a `RemoveLocalizationEntry` usunęło go z obu. Po teście pliki lokalizacji nie miały zmian według Git. Zmiana tekstu i NuGet pozostają do sprawdzenia.
 
 - [ ] Sprawdzić tworzenie, modyfikację i usuwanie lokalizacji oraz dodanie i usunięcie pakietu NuGet.
@@ -212,7 +214,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_GetPermissionInterface` — Udostępnia interfejs `Permission`.
 - [ ] `hmi_Project_GetRecipeInterface` — Udostępnia interfejs `Recipe`.
 - [ ] `hmi_Project_GetControlInstance` — Pobiera instancję `Control` do kolejnych wywołań.
-- [ ] `hmi_Project_GetProfileInstance` — Pobiera instancję `Profile` do kolejnych wywołań.
+- [x] `hmi_Project_GetProfileInstance` — Pobiera instancję `Profile` do kolejnych wywołań.
 - [ ] `hmi_Project_GetLocalizationEntryInstance` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
 - [ ] `hmi_Project_GetLocalizationEntryInstance_2` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
 - [ ] `hmi_Project_GetControlAttributeInstance` — Pobiera instancję `ControlAttribute` do kolejnych wywołań.
@@ -465,19 +467,19 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Profile_set_AbortOnErrors` — Ustawia właściwość `AbortOnErrors`.
 - [ ] `hmi_Profile_get_CreatePublishLog` — Czyta właściwość `CreatePublishLog`.
 - [ ] `hmi_Profile_set_CreatePublishLog` — Ustawia właściwość `CreatePublishLog`.
-- [ ] `hmi_Profile_get_TargetUrl` — Czyta właściwość `TargetUrl`.
-- [ ] `hmi_Profile_set_TargetUrl` — Ustawia właściwość `TargetUrl`.
+- [x] `hmi_Profile_get_TargetUrl` — Czyta właściwość `TargetUrl`.
+- [x] `hmi_Profile_set_TargetUrl` — Ustawia właściwość `TargetUrl`.
 - [ ] `hmi_Profile_get_SocketTimeout` — Czyta właściwość `SocketTimeout`.
 - [ ] `hmi_Profile_set_SocketTimeout` — Ustawia właściwość `SocketTimeout`.
-- [ ] `hmi_Profile_get_ServerUsername` — Czyta właściwość `ServerUsername`.
-- [ ] `hmi_Profile_set_ServerUsername` — Ustawia właściwość `ServerUsername`.
-- [ ] `hmi_Profile_set_ServerPassword` — Ustawia właściwość `ServerPassword`.
+- [x] `hmi_Profile_get_ServerUsername` — Czyta właściwość `ServerUsername`.
+- [x] `hmi_Profile_set_ServerUsername` — Ustawia właściwość `ServerUsername`.
+- [x] `hmi_Profile_set_ServerPassword` — Ustawia właściwość `ServerPassword`.
 - [ ] `hmi_Profile_get_ClientCertificateCN` — Czyta właściwość `ClientCertificateCN`.
 - [ ] `hmi_Profile_set_ClientCertificateCN` — Ustawia właściwość `ClientCertificateCN`.
 - [ ] `hmi_Profile_get_UseClientCertificate` — Czyta właściwość `UseClientCertificate`.
 - [ ] `hmi_Profile_set_UseClientCertificate` — Ustawia właściwość `UseClientCertificate`.
 - [ ] `hmi_Profile_get_UseTls` — Czyta właściwość `UseTls`.
-- [ ] `hmi_Profile_set_UseTls` — Ustawia właściwość `UseTls`.
+- [x] `hmi_Profile_set_UseTls` — Ustawia właściwość `UseTls`.
 - [ ] `hmi_Profile_get_PublishConfiguration` — Czyta właściwość `PublishConfiguration`.
 - [ ] `hmi_Profile_set_PublishConfiguration` — Ustawia właściwość `PublishConfiguration`.
 - [ ] `hmi_Profile_get_LaunchBrowserAfterPublish` — Czyta właściwość `LaunchBrowserAfterPublish`.
