@@ -53,6 +53,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 4. Symbole i serwer
 
+**Próba 2026-12-04 — zmiana wartości:** na tymczasowym symbolu `McpInternalCheck_1204` `set_DefaultValue` zmieniło odczyt tego samego uchwytu z `42` na `77`, lecz nowy `GetInternalSymbol` zwrócił `42`. `RemoveInternalSymbol=false`, po czym `GetInternalSymbol=null`. Setter obiektu nie potwierdził trwałej zmiany konfiguracji. Nie odhaczono pełnego scenariusza.
+
 **Próba 2026-12-04:** utworzono `McpTest_20261204_1325`, odczytano typ `Number` i wartość `42`. `RemoveInternalSymbol` zwróciło `false`, ale ponowny `GetInternalSymbol` zwrócił `null` i symbol nie występuje w pliku konfiguracji. Semantyka wyniku usuwania wymaga wyjaśnienia. Przypadek zmiany i ponownego otwarcia pozostaje otwarty.
 
 - [x] Odczytać mapowania bez wymuszenia odświeżenia. W `TwinCAT Project1` lista była pusta.
@@ -279,7 +281,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_InternalSymbol_get_Datatype` — Czyta właściwość `Datatype`.
 - [ ] `hmi_InternalSymbol_set_Datatype` — Ustawia właściwość `Datatype`.
 - [x] `hmi_InternalSymbol_get_DefaultValue` — Czyta właściwość `DefaultValue`.
-- [ ] `hmi_InternalSymbol_set_DefaultValue` — Ustawia właściwość `DefaultValue`.
+- [x] `hmi_InternalSymbol_set_DefaultValue` — Ustawia właściwość `DefaultValue`.
 - [ ] `hmi_InternalSymbol_get_Persist` — Czyta właściwość `Persist`.
 - [ ] `hmi_InternalSymbol_set_Persist` — Ustawia właściwość `Persist`.
 - [ ] `hmi_InternalSymbol_get_IsReadonly` — Czyta właściwość `IsReadonly`.
