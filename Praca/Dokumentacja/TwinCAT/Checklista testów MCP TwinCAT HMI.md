@@ -61,6 +61,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 4. Symbole i serwer
 
+**Próba 2026-12-04 — zapis do tymczasowego mapowania offline `integer`:** wartość początkowa `851`. `WriteSymbol("852")` zwróciło `false`, odczyt nadal `851`. `WriteSymbolJson("853")` zwróciło `true`, odczyt `853`. `WriteSymbols` z instancją wartości `854` zwróciło `false`, odczyt nadal `853`. Mapowanie usunięto przez `UnMapSymbol=true`, a `GetMappedSymbol` zwróciło `null`. Przyczyna dwóch wyników `false` wymaga ustalenia; pełnego scenariusza nie odhaczono.
+
 **Próba 2026-12-04 — mapowanie offline i odczyt:** `MapOfflineSymbol` utworzyło `McpOfflinePortTest_1204` (`integer`, wartość domyślna 851) na podstawie przykładowego `ADS.Config::RUNTIMES::PLC1::PORT`, z `online=false`. `GetMappedSymbol` zwróciło domenę `TcHmiSrv` i typ `integer`, `ReadSymbol` wartość `851`, `ReadSymbols` jeden wynik. `UnMapSymbol(TcHmiSrv, removeHistorizedData=false)=true`, ponowny `GetMappedSymbol=null`. Częściowo błędna lista i mapowanie online pozostają do sprawdzenia.
 
 **Próba 2026-12-04 — istniejący symbol:** `Diag_Group1State` odczytano jako typ `String`, wartość `Run`, `Persist=false`, `IsReadonly=false`. `GetDefaultValueJson` zwróciło poprawny tekst JSON `\"Run\"`.
@@ -248,7 +250,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_GetMappedSymbolInstance` — Pobiera instancję `MappedSymbol` do kolejnych wywołań.
 - [ ] `hmi_Project_GetNuGetSourceInstance` — Pobiera instancję `NuGetSource` do kolejnych wywołań.
 - [ ] `hmi_Project_GetServerExtensionInstance` — Pobiera instancję `ServerExtension` do kolejnych wywołań.
-- [ ] `hmi_Project_GetSymbolInstance` — Pobiera instancję `Symbol` do kolejnych wywołań.
+- [x] `hmi_Project_GetSymbolInstance` — Pobiera instancję `Symbol` do kolejnych wywołań.
 - [ ] `hmi_Project_GetSymbolPermissionInstance` — Pobiera instancję `SymbolPermission` do kolejnych wywołań.
 - [ ] `hmi_Project_GetInternalSymbolInstance` — Pobiera instancję `InternalSymbol` do kolejnych wywołań.
 - [x] `hmi_Project_GetInternalSymbolInstance_2` — Pobiera instancję `InternalSymbol` do kolejnych wywołań.
@@ -323,7 +325,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Server_GetMetadata` — Pobiera metadane serwera.
 - [ ] `hmi_Server_WriteSymbol` — Zapisuje symbol.
 - [ ] `hmi_Server_WriteSymbols` — Zapisuje symbole.
-- [ ] `hmi_Server_WriteSymbolJson` — Zapisuje wartość symbolu z tekstu JSON.
+- [x] `hmi_Server_WriteSymbolJson` — Zapisuje wartość symbolu z tekstu JSON.
 - [x] `hmi_Server_ReadSymbol` — Odczytuje symbol. Sprawdzono tylko brakujący symbol (`null`).
 - [x] `hmi_Server_ReadSymbols` — Odczytuje symbole. Sprawdzono tylko listę z brakującym symbolem (`null`).
 - [x] `hmi_Server_GetMappedSymbols` — Pobiera mapowania symboli. Potwierdzono pustą listę. Przypadek z mapowaniem pozostaje do sprawdzenia.
