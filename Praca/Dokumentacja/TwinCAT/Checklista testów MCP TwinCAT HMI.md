@@ -71,6 +71,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 5. Pozostałe obszary i odporność
 
+**Próba 2026-12-04 — pomocnicze NuGet i szablony:** `ParseNuGetFileName` prawidłowo rozpoznało `Beckhoff.TwinCAT.HMI.Framework.14.8.48.nupkg`; `GetFileExtension(View)=.view`, `ToTemplateName(View)=View`. `hmi_nuget_version_range` dla zakresu `[1.0,2.0)` zwróciło `true` dla `0.1`, `1.0`, `1.5`, `2.0` i `3.0`. Odczyty poza zakresem są błędne; narzędzie niezaliczone i nie należy na nim polegać.
+
 **Próba 2026-12-04 — walidacja profilu:** tymczasowy obiekt profilu otrzymał adres lokalnego serwera, użytkownika i hasło. Odczyt adresu i użytkownika był zgodny, a argument hasła był obecny w procesie. `IsValidPublishProfile_2` zwróciło `false`. `LastError` zawierał `ArgumentNullException` dla parametru `password`; przyczyna i pochodzenie błędu wymagają dalszego ustalenia. Niezależne logowanie WebSocket do serwera i żądanie HTTP z sesją zakończyły się kodem 200. Ustawienie właściwości utworzyło profil w `tchmipublish.config.json` wraz z hasłem w polu `encryptedTcHmiServerPassword` — jego wartość była taka sama jak wprowadzony tekst. Profil usunięto przez MCP, po teście plik nie zawiera profilów i według Git nie ma zmian. Nie podawaj sekretów tej metodzie bez wyjaśnienia zachowania; publikacji nie wykonywano.
 
 **Próba 2026-12-04 — lokalizacja:** `AddLocalizationEntry` dodało testowy klucz do plików `en` i `de`, a `RemoveLocalizationEntry` usunęło go z obu. Po teście pliki lokalizacji nie miały zmian według Git. Zmiana tekstu i NuGet pozostają do sprawdzenia.
@@ -123,8 +125,8 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 
 ### Elementy projektu, pliki i szablony (31)
 
-- [ ] `hmi_HmiTemplatesUtils_ToTemplateName` — Zwraca nazwę szablonu.
-- [ ] `hmi_HmiTemplatesUtils_GetFileExtension` — Pobiera rozszerzenie pliku szablonu.
+- [x] `hmi_HmiTemplatesUtils_ToTemplateName` — Zwraca nazwę szablonu.
+- [x] `hmi_HmiTemplatesUtils_GetFileExtension` — Pobiera rozszerzenie pliku szablonu.
 - [x] `hmi_File_GetSource` — Pobiera tekst źródłowy pliku.
 - [x] `hmi_File_SetSource` — Ustawia tekst źródłowy pliku.
 - [ ] `hmi_File_GetAllIdentifiers` — Pobiera identyfikatory kontrolek w pliku.
@@ -273,7 +275,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_TcHmiAutomationUtilities_AddNuGetPackage_2` — Dodaje pakiet NuGet.
 - [ ] `hmi_TcHmiAutomationUtilities_AddNuGetPackageFile` — Dodaje pakiet NuGet z pliku.
 - [ ] `hmi_TcHmiAutomationUtilities_RemoveNuGetPackage` — Usuwa pakiet NuGet.
-- [ ] `hmi_TcHmiNuGetFileIdentifier_ParseNuGetFileName` — Rozpoznaje identyfikator i wersję z nazwy pakietu.
+- [x] `hmi_TcHmiNuGetFileIdentifier_ParseNuGetFileName` — Rozpoznaje identyfikator i wersję z nazwy pakietu.
 - [ ] `hmi_nuget_version_range` — Sprawdza, czy wersja kandydata mieści się w zakresie.
 
 ### Symbole, serwer i rozszerzenia (62)
