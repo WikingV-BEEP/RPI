@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — plik tekstowy:** `AddFolder` i `AddItem_2(GeneralBlankText, McpNote)` zwróciły uchwyty. Plik otrzymał nazwę `McpNote.text.txt` (podwójne rozszerzenie — do wyjaśnienia). `set_Name` zmieniło ją na `McpRenamed.txt`, `LookupChild` znalazło nową nazwę, a `DeleteChild` i `Item.Remove` zwróciły `true`; ponowny `LookupChild` potwierdził brak pliku i folderu.
+
 **Próba 2026-12-04 — kolejność kontrolek:** na tymczasowym Content dodano `McpMiddle`, `McpBefore` przez `AddControlBefore` i `McpAfter` przez `AddControlAfter`. `GetChildIdentifiers` oraz `GetSource` potwierdziły kolejność Before → Middle → After. Po `Item.Remove` i zapisie plik został usunięty, ale pozostał wpis `content` w konfiguracji; usunięto go przez MCP z kontrolą pozostałej konfiguracji.
 
 **Próba 2026-12-04 — istniejący widok:** otwarto `KaletaDiagnostic.view` przez `File.Open`; `IsOpenAndReady=true`, `GetAllIdentifiers` zwróciło 42 identyfikatory, w tym `KaletaDiagTitle`, lecz `GetControl(KaletaDiagTitle)=null`. Problem dotyczy również widoku utworzonego wcześniej przez MCP. Nadal wymaga wyjaśnienia.
@@ -149,20 +151,20 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_File_Close` — Zamyka plik w IDE.
 - [x] `hmi_File_IsOpen` — Sprawdza, czy plik jest otwarty.
 - [x] `hmi_File_IsOpenAndReady` — Sprawdza gotowość otwartego pliku.
-- [ ] `hmi_Item_get_Name` — Czyta właściwość `Name`.
-- [ ] `hmi_Item_set_Name` — Ustawia właściwość `Name`.
-- [ ] `hmi_Item_get_PathName` — Czyta właściwość `PathName`.
-- [ ] `hmi_Item_get_Parent` — Czyta właściwość `Parent`.
+- [x] `hmi_Item_get_Name` — Czyta właściwość `Name`.
+- [x] `hmi_Item_set_Name` — Ustawia właściwość `Name`.
+- [x] `hmi_Item_get_PathName` — Czyta właściwość `PathName`.
+- [x] `hmi_Item_get_Parent` — Czyta właściwość `Parent`.
 - [ ] `hmi_Item_get_ChildCount` — Czyta właściwość `ChildCount`.
 - [ ] `hmi_Item_get_Childs` — Czyta właściwość `Childs`.
 - [x] `hmi_Item_Remove` — Usuwa wskazany element lub wpis.
 - [ ] `hmi_Item_LookupChild` — Wyszukuje element potomny.
 - [x] `hmi_Item_AddFolder` — Dodaje folder.
 - [ ] `hmi_Item_AddItem` — Dodaje element z szablonu.
-- [ ] `hmi_Item_AddItem_2` — Dodaje element z szablonu.
+- [x] `hmi_Item_AddItem_2` — Dodaje element z szablonu.
 - [ ] `hmi_Item_AddExistingItem` — Dodaje istniejący element.
 - [ ] `hmi_Item_AddExistingItem_2` — Dodaje istniejący element.
-- [ ] `hmi_Item_DeleteChild` — Usuwa element potomny.
+- [x] `hmi_Item_DeleteChild` — Usuwa element potomny.
 - [x] `hmi_list_templates` — Wylicza nazwy szablonów z lokalnej DLL.
 
 ### Kontrolki i atrybuty (26)
