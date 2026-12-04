@@ -71,6 +71,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 5. Pozostałe obszary i odporność
 
+**Próba 2026-12-04 — odczyt uprawnień i receptur:** MCP zwróciło domenę `TcHmiUserManagement`, 4 grupy, 0 użytkowników w liście ogólnej i 0 receptur/typów. Z pierwszej grupy pobrano nazwę, stan, prawa plików i symboli oraz listę użytkowników. Puste wyniki nie potwierdzają działania odczytu istniejących receptur ani użytkownika z listy ogólnej.
+
 **Próba 2026-12-04 — pomocnicze NuGet i szablony:** `ParseNuGetFileName` prawidłowo rozpoznało `Beckhoff.TwinCAT.HMI.Framework.14.8.48.nupkg`; `GetFileExtension(View)=.view`, `ToTemplateName(View)=View`. `hmi_nuget_version_range` dla zakresu `[1.0,2.0)` zwróciło `true` dla `0.1`, `1.0`, `1.5`, `2.0` i `3.0`. Odczyty poza zakresem są błędne; narzędzie niezaliczone i nie należy na nim polegać.
 
 **Próba 2026-12-04 — walidacja profilu:** tymczasowy obiekt profilu otrzymał adres lokalnego serwera, użytkownika i hasło. Odczyt adresu i użytkownika był zgodny, a argument hasła był obecny w procesie. `IsValidPublishProfile_2` zwróciło `false`. `LastError` zawierał `ArgumentNullException` dla parametru `password`; przyczyna i pochodzenie błędu wymagają dalszego ustalenia. Niezależne logowanie WebSocket do serwera i żądanie HTTP z sesją zakończyły się kodem 200. Ustawienie właściwości utworzyło profil w `tchmipublish.config.json` wraz z hasłem w polu `encryptedTcHmiServerPassword` — jego wartość była taka sama jak wprowadzony tekst. Profil usunięto przez MCP, po teście plik nie zawiera profilów i według Git nie ma zmian. Nie podawaj sekretów tej metodzie bez wyjaśnienia zachowania; publikacji nie wykonywano.
@@ -221,8 +223,8 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_IsPublishRunning` — Sprawdza, czy publikacja trwa.
 - [ ] `hmi_Project_Rename` — Zmienia nazwę projektu.
 - [ ] `hmi_Project_GetServerInterface` — Udostępnia interfejs `Server`.
-- [ ] `hmi_Project_GetPermissionInterface` — Udostępnia interfejs `Permission`.
-- [ ] `hmi_Project_GetRecipeInterface` — Udostępnia interfejs `Recipe`.
+- [x] `hmi_Project_GetPermissionInterface` — Udostępnia interfejs `Permission`.
+- [x] `hmi_Project_GetRecipeInterface` — Udostępnia interfejs `Recipe`.
 - [ ] `hmi_Project_GetControlInstance` — Pobiera instancję `Control` do kolejnych wywołań.
 - [x] `hmi_Project_GetProfileInstance` — Pobiera instancję `Profile` do kolejnych wywołań.
 - [ ] `hmi_Project_GetLocalizationEntryInstance` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
@@ -372,26 +374,26 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_FilePermission_set_AccessRight` — Ustawia właściwość `AccessRight`.
 - [ ] `hmi_Group_get_Project` — Czyta właściwość `Project`.
 - [ ] `hmi_Group_get_Permissions` — Czyta właściwość `Permissions`.
-- [ ] `hmi_Group_get_Name` — Czyta właściwość `Name`.
+- [x] `hmi_Group_get_Name` — Czyta właściwość `Name`.
 - [ ] `hmi_Group_set_Name` — Ustawia właściwość `Name`.
-- [ ] `hmi_Group_get_Enabled` — Czyta właściwość `Enabled`.
+- [x] `hmi_Group_get_Enabled` — Czyta właściwość `Enabled`.
 - [ ] `hmi_Group_set_Enabled` — Ustawia właściwość `Enabled`.
-- [ ] `hmi_Group_get_SymbolAccess` — Czyta właściwość `SymbolAccess`.
+- [x] `hmi_Group_get_SymbolAccess` — Czyta właściwość `SymbolAccess`.
 - [ ] `hmi_Group_set_SymbolAccess` — Ustawia właściwość `SymbolAccess`.
 - [ ] `hmi_Group_get_SymbolAccessString` — Czyta właściwość `SymbolAccessString`.
-- [ ] `hmi_Group_get_FileAccess` — Czyta właściwość `FileAccess`.
+- [x] `hmi_Group_get_FileAccess` — Czyta właściwość `FileAccess`.
 - [ ] `hmi_Group_set_FileAccess` — Ustawia właściwość `FileAccess`.
 - [ ] `hmi_Group_get_FileAccessString` — Czyta właściwość `FileAccessString`.
 - [ ] `hmi_Group_get_SymbolPermissions` — Czyta właściwość `SymbolPermissions`.
 - [ ] `hmi_Group_get_FilePermissions` — Czyta właściwość `FilePermissions`.
-- [ ] `hmi_Group_GetUsers` — Pobiera użytkowników.
+- [x] `hmi_Group_GetUsers` — Pobiera użytkowników.
 - [ ] `hmi_Group_ApplySettings` — Stosuje ustawienia obiektu.
 - [ ] `hmi_Group2_SetFilePermission` — Ustawia uprawnienie do pliku.
 - [ ] `hmi_Group2_SetSymbolPermission` — Ustawia uprawnienie do symbolu.
 - [ ] `hmi_Permissions_get_Project` — Czyta właściwość `Project`.
-- [ ] `hmi_Permissions_get_AvailableDomains` — Czyta właściwość `AvailableDomains`.
+- [x] `hmi_Permissions_get_AvailableDomains` — Czyta właściwość `AvailableDomains`.
 - [ ] `hmi_Permissions_get_Users` — Czyta właściwość `Users`.
-- [ ] `hmi_Permissions_get_Groups` — Czyta właściwość `Groups`.
+- [x] `hmi_Permissions_get_Groups` — Czyta właściwość `Groups`.
 - [ ] `hmi_Permissions_RefreshData` — Odświeża dane uprawnień.
 - [ ] `hmi_Permissions_GetUser` — Pobiera użytkownika.
 - [ ] `hmi_Permissions_GetGroup` — Pobiera grupę.
@@ -436,9 +438,9 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 ### Receptury i typy receptur (27)
 
 - [ ] `hmi_Recipes_get_Project` — Czyta właściwość `Project`.
-- [ ] `hmi_Recipes_GetRecipeNames` — Pobiera nazwy receptur.
-- [ ] `hmi_Recipes_GetRecipeTypeNames` — Pobiera nazwy typów receptur.
-- [ ] `hmi_Recipes_GetRecipeTypeNamesDisabled` — Pobiera nazwy wyłączonych typów receptur.
+- [x] `hmi_Recipes_GetRecipeNames` — Pobiera nazwy receptur.
+- [x] `hmi_Recipes_GetRecipeTypeNames` — Pobiera nazwy typów receptur.
+- [x] `hmi_Recipes_GetRecipeTypeNamesDisabled` — Pobiera nazwy wyłączonych typów receptur.
 - [ ] `hmi_Recipes_AddRecipeFolder` — Dodaje folder receptur.
 - [ ] `hmi_Recipes_AddRecipeTypeFolder` — Dodaje folder typów receptur.
 - [ ] `hmi_Recipes_AddRecipe` — Dodaje  recepturę.
