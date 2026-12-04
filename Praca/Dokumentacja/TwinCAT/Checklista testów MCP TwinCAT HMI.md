@@ -23,6 +23,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Lokalizacja 2026-12-04:** `AddLocalizationEntries` dodało testowy klucz z wartością `tekst testowy` do plików `en` i `de`. `RemoveLocalizationEntries` go usunęło; oba pliki po teście mają zawartość JSON zgodną ze stanem początkowym.
+
 **Obiekt lokalizacji 2026-12-04:** oba przeciążenia `GetLocalizationEntryInstance` zwróciły obiekt; settery i gettery nazwy oraz wartości przekazały `McpDetachedTest_1204` i `tekst testowy`. Test w pamięci, bez dodawania do projektu.
 
 **Odczyty 2026-12-04:** Automation.Version=1, PID=24568; `IsPublishRunning=false`; dwa źródła NuGet. `Childs` zwróciło 16 elementów z możliwymi do odczytu nazwami, przy `ChildCount=17`. `LookupChild`, `get_DteProjectItem` i `GetHmiFile` wykorzystano do odczytu i kontrolowanego przywrócenia konfiguracji; `GetAllIdentifiers` odczytało 42 identyfikatory widoku diagnostycznego.
@@ -234,9 +236,9 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_AddNuGetPackage` — Dodaje pakiet NuGet.
 - [ ] `hmi_Project_RemoveNuGetPackage` — Usuwa pakiet NuGet.
 - [x] `hmi_Project_AddLocalizationEntry` — Dodaje wpis lokalizacji.
-- [ ] `hmi_Project_AddLocalizationEntries` — Dodaje wpisy lokalizacji.
+- [x] `hmi_Project_AddLocalizationEntries` — Dodaje wpisy lokalizacji.
 - [x] `hmi_Project_RemoveLocalizationEntry` — Usuwa wpis lokalizacji.
-- [ ] `hmi_Project_RemoveLocalizationEntries` — Usuwa wpisy lokalizacji.
+- [x] `hmi_Project_RemoveLocalizationEntries` — Usuwa wpisy lokalizacji.
 - [x] `hmi_Project_GetConfigValue` — Pobiera wartość pola konfiguracji.
 - [ ] `hmi_Project_ChangeConfig` — Zmienia pole konfiguracji.
 - [x] `hmi_Project_ChangeTheme` — Zmienia motyw.
