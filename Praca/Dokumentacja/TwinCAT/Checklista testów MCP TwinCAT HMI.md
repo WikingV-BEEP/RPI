@@ -71,6 +71,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 5. Pozostałe obszary i odporność
 
+**Próba 2026-12-04 — GetUser/GetGroup:** `GetGroup` odnalazło `__SystemAdministrators`. `Group.GetUsers(TcHmiUserManagement)` wskazało użytkownika `__SystemAdministrator`, natomiast `Permissions.GetUser` dla tej samej domeny i nazwy zwróciło `null`; ogólna lista `Users` była pusta. Przyczyna rozbieżności pozostaje do sprawdzenia.
+
 **Próba 2026-12-04 — odczyt uprawnień i receptur:** MCP zwróciło domenę `TcHmiUserManagement`, 4 grupy, 0 użytkowników w liście ogólnej i 0 receptur/typów. Z pierwszej grupy pobrano nazwę, stan, prawa plików i symboli oraz listę użytkowników. Puste wyniki nie potwierdzają działania odczytu istniejących receptur ani użytkownika z listy ogólnej.
 
 **Próba 2026-12-04 — pomocnicze NuGet i szablony:** `ParseNuGetFileName` prawidłowo rozpoznało `Beckhoff.TwinCAT.HMI.Framework.14.8.48.nupkg`; `GetFileExtension(View)=.view`, `ToTemplateName(View)=View`. `hmi_nuget_version_range` dla zakresu `[1.0,2.0)` zwróciło `true` dla `0.1`, `1.0`, `1.5`, `2.0` i `3.0`. Odczyty poza zakresem są błędne; narzędzie niezaliczone i nie należy na nim polegać.
@@ -396,7 +398,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_Permissions_get_Groups` — Czyta właściwość `Groups`.
 - [ ] `hmi_Permissions_RefreshData` — Odświeża dane uprawnień.
 - [ ] `hmi_Permissions_GetUser` — Pobiera użytkownika.
-- [ ] `hmi_Permissions_GetGroup` — Pobiera grupę.
+- [x] `hmi_Permissions_GetGroup` — Pobiera grupę.
 - [ ] `hmi_Permissions_AddUser` — Dodaje użytkownika.
 - [ ] `hmi_Permissions_RemoveUser` — Usuwa użytkownika.
 - [ ] `hmi_Permissions_RemoveUsers` — Usuwa użytkowników.
