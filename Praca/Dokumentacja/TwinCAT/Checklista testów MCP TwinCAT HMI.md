@@ -12,7 +12,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 - [x] Wybrać otwartą sesję po pełnej ścieżce rozwiązania, pobrać projekty DTE i projekt HMI.
 - [x] Odczytać widok startowy przez `hmi_File_GetSource` na `TwinCAT Project1`.
 - [ ] Pobrać uchwyt testowego `.content` i zapisać jego stan początkowy przez `hmi_File_GetSource`.
-- [ ] Zmienić tekst jednej kontrolki przez `hmi_File_SetSource`. Odczytać źródło ponownie i sprawdzić, czy diff zawiera tylko tę zmianę.
+- [x] Zmienić tekst jednej kontrolki przez `hmi_File_SetSource`. Odczytać źródło ponownie i sprawdzić, czy diff zawiera tylko tę zmianę. **2026-12-04:** `DashboardTitle` w `Pages/EnergyDashboard.content`: `Dashboard` → `Dashboard energii`. `SetSource` zwróciło `true`, a ponowny `GetSource` zgadzał się znak w znak z oczekiwaną treścią. Zmiana była widoczna także na dysku bez wywoływania `SaveAllFiles`.
 - [ ] Sprawdzić tę samą zmianę w edytorze graficznym Engineering i edytorze właściwości.
 - [ ] Zapisać przez `hmi_Automation_SaveAllFiles`. Porównać zawartość na dysku i powtórzyć odczyt po ponownym otwarciu projektu.
 - [ ] Powtórzyć test z niezapisanymi zmianami w otwartym edytorze. Ustalić, jaki stan zwraca `GetSource` i co stanie się z istniejącą zmianą po `SetSource` i zapisie.
@@ -98,7 +98,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_HmiTemplatesUtils_ToTemplateName` — Zwraca nazwę szablonu.
 - [ ] `hmi_HmiTemplatesUtils_GetFileExtension` — Pobiera rozszerzenie pliku szablonu.
 - [x] `hmi_File_GetSource` — Pobiera tekst źródłowy pliku.
-- [ ] `hmi_File_SetSource` — Ustawia tekst źródłowy pliku.
+- [x] `hmi_File_SetSource` — Ustawia tekst źródłowy pliku.
 - [ ] `hmi_File_GetAllIdentifiers` — Pobiera identyfikatory kontrolek w pliku.
 - [ ] `hmi_File_GetChildIdentifiers` — Pobiera identyfikatory bezpośrednich dzieci.
 - [ ] `hmi_File_GetControl` — Pobiera kontrolkę. Dotychczasowa próba zwróciła `null`.
