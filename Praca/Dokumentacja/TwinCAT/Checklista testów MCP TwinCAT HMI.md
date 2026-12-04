@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — kolejność kontrolek:** na tymczasowym Content dodano `McpMiddle`, `McpBefore` przez `AddControlBefore` i `McpAfter` przez `AddControlAfter`. `GetChildIdentifiers` oraz `GetSource` potwierdziły kolejność Before → Middle → After. Po `Item.Remove` i zapisie plik został usunięty, ale pozostał wpis `content` w konfiguracji; usunięto go przez MCP z kontrolą pozostałej konfiguracji.
+
 **Próba 2026-12-04 — istniejący widok:** otwarto `KaletaDiagnostic.view` przez `File.Open`; `IsOpenAndReady=true`, `GetAllIdentifiers` zwróciło 42 identyfikatory, w tym `KaletaDiagTitle`, lecz `GetControl(KaletaDiagTitle)=null`. Problem dotyczy również widoku utworzonego wcześniej przez MCP. Nadal wymaga wyjaśnienia.
 
 **Próba 2026-12-04 — motyw, locale i start:** `ChangeTheme` zmieniło `Base` na `Base-Dark`, po czym przywrócono `Base`. `ChangeStartupView` zmieniło `KaletaDiagnostic.view` na `Dashboard.view`, po czym przywrócono `KaletaDiagnostic.view`; każdy wynik potwierdzono przez `GetConfigValue`. `ChangeLocale(en)` zakończyło się bez wyjątku, ale odczyt pozostał `client`; przywrócono `client`. Trwałość po ponownym otwarciu nie została sprawdzona.
@@ -136,11 +138,11 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_File_GetSource` — Pobiera tekst źródłowy pliku.
 - [x] `hmi_File_SetSource` — Ustawia tekst źródłowy pliku.
 - [ ] `hmi_File_GetAllIdentifiers` — Pobiera identyfikatory kontrolek w pliku.
-- [ ] `hmi_File_GetChildIdentifiers` — Pobiera identyfikatory bezpośrednich dzieci.
+- [x] `hmi_File_GetChildIdentifiers` — Pobiera identyfikatory bezpośrednich dzieci.
 - [x] `hmi_File_GetControl` — Pobiera kontrolkę. Dotychczasowa próba zwróciła `null`.
 - [x] `hmi_File_AddControl` — Dodaje kontrolkę.
-- [ ] `hmi_File_AddControlBefore` — Dodaje kontrolkę przed wskazanym elementem.
-- [ ] `hmi_File_AddControlAfter` — Dodaje kontrolkę za wskazanym elementem.
+- [x] `hmi_File_AddControlBefore` — Dodaje kontrolkę przed wskazanym elementem.
+- [x] `hmi_File_AddControlAfter` — Dodaje kontrolkę za wskazanym elementem.
 - [x] `hmi_File_RemoveControl` — Usuwa kontrolkę.
 - [ ] `hmi_File_Beautify` — Formatuje źródło pliku.
 - [x] `hmi_File_Open` — Otwiera plik w IDE.
