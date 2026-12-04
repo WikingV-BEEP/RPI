@@ -61,6 +61,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 5. Pozostałe obszary i odporność
 
+**Próba 2026-12-04 — lokalizacja:** `AddLocalizationEntry` dodało testowy klucz do plików `en` i `de`, a `RemoveLocalizationEntry` usunęło go z obu. Po teście pliki lokalizacji nie miały zmian według Git. Zmiana tekstu i NuGet pozostają do sprawdzenia.
+
 - [ ] Sprawdzić tworzenie, modyfikację i usuwanie lokalizacji oraz dodanie i usunięcie pakietu NuGet.
 - [ ] Sprawdzić testowe konta, grupy, członkostwo i uprawnienia do pliku, kontrolki oraz symbolu.
 - [ ] Sprawdzić tworzenie, modyfikację, import, eksport oraz aktywację testowej receptury.
@@ -187,9 +189,9 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_GetNuGetSources` — Pobiera źródła NuGet projektu.
 - [ ] `hmi_Project_AddNuGetPackage` — Dodaje pakiet NuGet.
 - [ ] `hmi_Project_RemoveNuGetPackage` — Usuwa pakiet NuGet.
-- [ ] `hmi_Project_AddLocalizationEntry` — Dodaje wpis lokalizacji.
+- [x] `hmi_Project_AddLocalizationEntry` — Dodaje wpis lokalizacji.
 - [ ] `hmi_Project_AddLocalizationEntries` — Dodaje wpisy lokalizacji.
-- [ ] `hmi_Project_RemoveLocalizationEntry` — Usuwa wpis lokalizacji.
+- [x] `hmi_Project_RemoveLocalizationEntry` — Usuwa wpis lokalizacji.
 - [ ] `hmi_Project_RemoveLocalizationEntries` — Usuwa wpisy lokalizacji.
 - [x] `hmi_Project_GetConfigValue` — Pobiera wartość pola konfiguracji.
 - [ ] `hmi_Project_ChangeConfig` — Zmienia pole konfiguracji.
