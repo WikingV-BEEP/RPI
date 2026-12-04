@@ -61,6 +61,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 4. Symbole i serwer
 
+**Próba 2026-12-04 — mieszany odczyt:** `ReadSymbols` dla jednego mapowanego i jednego brakującego symbolu zwróciło `null`. `LastError` wskazało kod `513`, `SYMBOL_NOT_MAPPED`. Odpowiedź zawierała również identyfikator sesji, którego nie zapisano w notatce. Należy uważać na ujawnianie pełnego `LastError` w logach. Testowe mapowanie usunięto i potwierdzono brak.
+
 **Próba 2026-12-04 — zapis tekstu:** dla tymczasowego mapowania offline `string` `WriteSymbol` zwróciło `true`, odczyt `po`; `WriteSymbols` zwróciło `true`, odczyt `zmienione`. Przy analogicznej próbie `integer` oba zwróciły `false`, `LastError=server request`. Mapowania testowe usunięto. Potrzebna dalsza diagnoza formatowania wartości liczbowych i potwierdzenie na innych typach.
 
 **Próba 2026-12-04 — zapis do tymczasowego mapowania offline `integer`:** wartość początkowa `851`. `WriteSymbol("852")` zwróciło `false`, odczyt nadal `851`. `WriteSymbolJson("853")` zwróciło `true`, odczyt `853`. `WriteSymbols` z instancją wartości `854` zwróciło `false`, odczyt nadal `853`. Mapowanie usunięto przez `UnMapSymbol=true`, a `GetMappedSymbol` zwróciło `null`. Przyczyna dwóch wyników `false` wymaga ustalenia; pełnego scenariusza nie odhaczono.
