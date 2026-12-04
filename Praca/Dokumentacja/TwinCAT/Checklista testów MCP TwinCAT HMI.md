@@ -8,6 +8,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 1. Priorytet: edycja Content przez MCP
 
+**Próba 2026-12-04 — ponowne otwarcie pliku:** na tymczasowym Content zmieniono szerokość 800 → 777 przez `SetSource`, użyto `SaveAllFiles`, zamknięto i ponownie otwarto Content. `IsOpenAndReady=true`, a `GetSource` zgadzało się znak w znak z oczekiwaną treścią. `Item.Remove` zwróciło `false`, mimo że plik zniknął; osierocony wpis `content` usunięto przez MCP. Nie zamykano całego rozwiązania, więc test ponownego otwarcia projektu pozostaje otwarty.
+
 - [x] Uruchomić serwer, wykonać handshake i pobrać katalog `tools/list`.
 - [x] Wybrać otwartą sesję po pełnej ścieżce rozwiązania, pobrać projekty DTE i projekt HMI.
 - [x] Odczytać widok startowy przez `hmi_File_GetSource` na `TwinCAT Project1`.
@@ -160,7 +162,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_File_RemoveControl` — Usuwa kontrolkę.
 - [ ] `hmi_File_Beautify` — Formatuje źródło pliku.
 - [x] `hmi_File_Open` — Otwiera plik w IDE.
-- [ ] `hmi_File_Close` — Zamyka plik w IDE.
+- [x] `hmi_File_Close` — Zamyka plik w IDE.
 - [x] `hmi_File_IsOpen` — Sprawdza, czy plik jest otwarty.
 - [x] `hmi_File_IsOpenAndReady` — Sprawdza gotowość otwartego pliku.
 - [x] `hmi_Item_get_Name` — Czyta właściwość `Name`.
