@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — zbiorcze atrybuty:** `ChangeAttributes` zwróciło `true`, a `GetSource` potwierdził szerokość `240` i binding `%i%Dashboard_AlarmCount%/i%`. Odczyt `Control.Attributes` z pierwotnego uchwytu nadal pokazał poprzednie wartości `150` i `Textblock`. Odświeżanie uchwytu i złożony atrybut wymagają dalszych testów.
+
 **Próba 2026-12-04:** dla nowo dodanej kontrolki `McpLabel` w testowym Content `GetControl` zwróciło uchwyt, a `ChangeAttribute(data-tchmi-text)` zwróciło `true`; odczyt źródła potwierdził zmianę. Kontrolkę i Content usunięto. `GetControl` w istniejącym dashboardzie nadal zwraca `null`, więc pełny scenariusz pozostaje otwarty.
 
 **Próba 2026-12-04:** `AddContent` i `AddControl` utworzyły testowy Content i Textblock, odczytano 8 atrybutów, `RemoveControl` i `Item.Remove` zwróciły `true`. Widoczność w edytorze i utrwalenie po ponownym otwarciu nie zostały jeszcze sprawdzone. `GetControl` dla istniejącego `DashboardTitle` nadal zwraca `null` mimo `IsOpenAndReady=true`; `LastError` jest pusty.
@@ -139,7 +141,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 
 - [x] `hmi_Control_get_Attributes` — Czyta właściwość `Attributes`.
 - [x] `hmi_Control_ChangeAttribute` — Zmienia atrybut kontrolki.
-- [ ] `hmi_Control_ChangeAttributes` — Zmienia atrybuty kontrolki.
+- [x] `hmi_Control_ChangeAttributes` — Zmienia atrybuty kontrolki.
 - [ ] `hmi_Control_AddLocalization` — Dodaje lokalizację.
 - [ ] `hmi_Control_GetPermissions` — Pobiera uprawnienia kontrolki.
 - [ ] `hmi_Control_GetPermissions_2` — Pobiera uprawnienia kontrolki.
@@ -157,11 +159,11 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_ControlAccessRight_set_GroupPermission` — Ustawia właściwość `GroupPermission`.
 - [ ] `hmi_ControlAttribute_get_ProjectContext` — Czyta właściwość `ProjectContext`.
 - [ ] `hmi_ControlAttribute_set_ProjectContext` — Ustawia właściwość `ProjectContext`.
-- [ ] `hmi_ControlAttribute_get_Name` — Czyta właściwość `Name`.
+- [x] `hmi_ControlAttribute_get_Name` — Czyta właściwość `Name`.
 - [ ] `hmi_ControlAttribute_set_Name` — Ustawia właściwość `Name`.
-- [ ] `hmi_ControlAttribute_get_Value` — Czyta właściwość `Value`.
+- [x] `hmi_ControlAttribute_get_Value` — Czyta właściwość `Value`.
 - [ ] `hmi_ControlAttribute_set_Value` — Ustawia właściwość `Value`.
-- [ ] `hmi_ControlAttribute_get_IsComplex` — Czyta właściwość `IsComplex`.
+- [x] `hmi_ControlAttribute_get_IsComplex` — Czyta właściwość `IsComplex`.
 - [ ] `hmi_ControlAttribute_set_IsComplex` — Ustawia właściwość `IsComplex`.
 
 ### Projekt HMI, konfiguracja i fabryki obiektów (61)
