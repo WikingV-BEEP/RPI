@@ -41,6 +41,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 4. Symbole i serwer
 
+**Próba 2026-12-04:** utworzono `McpTest_20261204_1325`, odczytano typ `Number` i wartość `42`. `RemoveInternalSymbol` zwróciło `false`, ale ponowny `GetInternalSymbol` zwrócił `null` i symbol nie występuje w pliku konfiguracji. Semantyka wyniku usuwania wymaga wyjaśnienia. Przypadek zmiany i ponownego otwarcia pozostaje otwarty.
+
 - [x] Odczytać mapowania bez wymuszenia odświeżenia. W `TwinCAT Project1` lista była pusta.
 - [x] Wywołać `ReadSymbol` i `ReadSymbols` z nieistniejącą nazwą. Oba zwróciły `null`.
 - [ ] Dodać symbol wewnętrzny z wartością początkową, odczytać definicję, zmienić i usunąć go. Potwierdzić trwałość definicji po ponownym otwarciu.
@@ -211,7 +213,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_GetSymbolInstance` — Pobiera instancję `Symbol` do kolejnych wywołań.
 - [ ] `hmi_Project_GetSymbolPermissionInstance` — Pobiera instancję `SymbolPermission` do kolejnych wywołań.
 - [ ] `hmi_Project_GetInternalSymbolInstance` — Pobiera instancję `InternalSymbol` do kolejnych wywołań.
-- [ ] `hmi_Project_GetInternalSymbolInstance_2` — Pobiera instancję `InternalSymbol` do kolejnych wywołań.
+- [x] `hmi_Project_GetInternalSymbolInstance_2` — Pobiera instancję `InternalSymbol` do kolejnych wywołań.
 - [ ] `hmi_Project_GetHistorizeSettingsInstance` — Pobiera instancję `HistorizeSettings` do kolejnych wywołań.
 - [ ] `hmi_Project_GetRecordingSettingsInstance` — Pobiera instancję `RecordingSettings` do kolejnych wywołań.
 - [ ] `hmi_Project_AddView` — Dodaje widok.
@@ -219,8 +221,8 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_AddUserControl` — Dodaje User Control.
 - [ ] `hmi_Project_AddLocalization` — Dodaje lokalizację.
 - [ ] `hmi_Project_AddTheme` — Dodaje motyw.
-- [ ] `hmi_Project_AddInternalSymbol` — Dodaje symbol wewnętrzny.
-- [ ] `hmi_Project_GetInternalSymbol` — Pobiera symbol wewnętrzny.
+- [x] `hmi_Project_AddInternalSymbol` — Dodaje symbol wewnętrzny.
+- [x] `hmi_Project_GetInternalSymbol` — Pobiera symbol wewnętrzny.
 - [ ] `hmi_Project_RemoveInternalSymbol` — Usuwa symbol wewnętrzny.
 - [ ] `hmi_Project_RemoveInternalSymbol_2` — Usuwa symbol wewnętrzny.
 
@@ -256,11 +258,11 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 
 - [ ] `hmi_InternalSymbol_get_ProjectContext` — Czyta właściwość `ProjectContext`.
 - [ ] `hmi_InternalSymbol_set_ProjectContext` — Ustawia właściwość `ProjectContext`.
-- [ ] `hmi_InternalSymbol_get_Name` — Czyta właściwość `Name`.
+- [x] `hmi_InternalSymbol_get_Name` — Czyta właściwość `Name`.
 - [ ] `hmi_InternalSymbol_set_Name` — Ustawia właściwość `Name`.
-- [ ] `hmi_InternalSymbol_get_Datatype` — Czyta właściwość `Datatype`.
+- [x] `hmi_InternalSymbol_get_Datatype` — Czyta właściwość `Datatype`.
 - [ ] `hmi_InternalSymbol_set_Datatype` — Ustawia właściwość `Datatype`.
-- [ ] `hmi_InternalSymbol_get_DefaultValue` — Czyta właściwość `DefaultValue`.
+- [x] `hmi_InternalSymbol_get_DefaultValue` — Czyta właściwość `DefaultValue`.
 - [ ] `hmi_InternalSymbol_set_DefaultValue` — Ustawia właściwość `DefaultValue`.
 - [ ] `hmi_InternalSymbol_get_Persist` — Czyta właściwość `Persist`.
 - [ ] `hmi_InternalSymbol_set_Persist` — Ustawia właściwość `Persist`.
