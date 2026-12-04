@@ -23,6 +23,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — właściwości i usuwanie symbolu:** dla tymczasowego symbolu settery `Persist` i `IsReadonly` zmieniły wartości odczytywane z obiektu. Ponowne `AddInternalSymbol` nie zaktualizowało poprzedniego wpisu; potrzebne były dwa wywołania usuwania, oba zwróciły `false`, choć ostatecznie symbol zniknął. Odczyt konfiguracji z dysku potwierdził brak symbolu testowego; 15 symbolów `Diag_*` i 27 `Dashboard_*` pozostało. Nie potwierdzono trwałego zapisu zmian setterów.
+
 **Próba 2026-12-04 — ChangeLocale:** powtórzenie z `de` nie zgłosiło wyjątku, ale `GetConfigValue(Locale)` nadal zwróciło `client`. Przywrócono wartość początkową `client`. Odczyt i znaczenie zmiany wymagają dalszej diagnozy.
 
 **Próba 2026-12-04 — plik tekstowy:** `AddFolder` i `AddItem_2(GeneralBlankText, McpNote)` zwróciły uchwyty. Plik otrzymał nazwę `McpNote.text.txt` (podwójne rozszerzenie — do wyjaśnienia). `set_Name` zmieniło ją na `McpRenamed.txt`, `LookupChild` znalazło nową nazwę, a `DeleteChild` i `Item.Remove` zwróciły `true`; ponowny `LookupChild` potwierdził brak pliku i folderu.
@@ -313,9 +315,9 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_InternalSymbol_get_DefaultValue` — Czyta właściwość `DefaultValue`.
 - [x] `hmi_InternalSymbol_set_DefaultValue` — Ustawia właściwość `DefaultValue`.
 - [x] `hmi_InternalSymbol_get_Persist` — Czyta właściwość `Persist`.
-- [ ] `hmi_InternalSymbol_set_Persist` — Ustawia właściwość `Persist`.
+- [x] `hmi_InternalSymbol_set_Persist` — Ustawia właściwość `Persist`.
 - [x] `hmi_InternalSymbol_get_IsReadonly` — Czyta właściwość `IsReadonly`.
-- [ ] `hmi_InternalSymbol_set_IsReadonly` — Ustawia właściwość `IsReadonly`.
+- [x] `hmi_InternalSymbol_set_IsReadonly` — Ustawia właściwość `IsReadonly`.
 - [ ] `hmi_InternalSymbol_SetDefaultValueJson` — Ustawia wartość domyślną w formacie JSON.
 - [x] `hmi_InternalSymbol_GetDefaultValueJson` — Pobiera wartość domyślną w formacie JSON.
 - [ ] `hmi_MappedSymbol_get_ProjectContext` — Czyta właściwość `ProjectContext`.
