@@ -16,7 +16,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 - [ ] Sprawdzić tę samą zmianę w edytorze graficznym Engineering i edytorze właściwości.
 - [ ] Zapisać przez `hmi_Automation_SaveAllFiles`. Porównać zawartość na dysku i powtórzyć odczyt po ponownym otwarciu projektu.
 - [ ] Powtórzyć test z niezapisanymi zmianami w otwartym edytorze. Ustalić, jaki stan zwraca `GetSource` i co stanie się z istniejącą zmianą po `SetSource` i zapisie.
-- [ ] Sprawdzić nieprawidłowe źródło. Zanotować wynik, `LastError` i stan pliku po próbie.
+- [x] Sprawdzić nieprawidłowe źródło. Zanotować wynik, `LastError` i stan pliku po próbie. **2026-12-04:** dla testowego Content niezamknięty fragment `<div data-tchmi-type="broken">` został przyjęty, `SetSource=true`, `LastError` pusty, a `GetSource` zwrócił przekazany fragment. Testowy Content usunięto. `true` nie oznacza walidacji składni.
 - [ ] Cofnąć zmianę przez `SetSource` i potwierdzić stan początkowy po zapisie.
 
 ## 2. Kontrolki, pliki i konfiguracja
