@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04:** `AddContent` i `AddControl` utworzyły testowy Content i Textblock, odczytano 8 atrybutów, `RemoveControl` i `Item.Remove` zwróciły `true`. Widoczność w edytorze i utrwalenie po ponownym otwarciu nie zostały jeszcze sprawdzone. `GetControl` dla istniejącego `DashboardTitle` nadal zwraca `null` mimo `IsOpenAndReady=true`; `LastError` jest pusty.
+
 - [ ] Wyjaśnić przypadek, w którym `GetAllIdentifiers` zwrócił identyfikator, a `GetControl` dał `null`. Potwierdzić odczyt istniejącej kontrolki i jej atrybutów. **2026-12-04:** lista zawiera 94 identyfikatory, w tym `DashboardTitle` i `EnergyDashboard`, ale `GetControl` zwrócił `null` dla obu. Punkt pozostaje otwarty.
 - [ ] Dodać i usunąć natywną kontrolkę przez MCP. Sprawdzić rodzica, identyfikator, położenie, atrybuty i widoczność w Engineering.
 - [ ] Zmienić pojedynczy i zbiorcze atrybuty. Sprawdzić właściwość liczbową, złożony atrybut JSON i binding do symbolu wewnętrznego.
@@ -102,22 +104,22 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_File_GetAllIdentifiers` — Pobiera identyfikatory kontrolek w pliku.
 - [ ] `hmi_File_GetChildIdentifiers` — Pobiera identyfikatory bezpośrednich dzieci.
 - [ ] `hmi_File_GetControl` — Pobiera kontrolkę. Dotychczasowa próba zwróciła `null`.
-- [ ] `hmi_File_AddControl` — Dodaje kontrolkę.
+- [x] `hmi_File_AddControl` — Dodaje kontrolkę.
 - [ ] `hmi_File_AddControlBefore` — Dodaje kontrolkę przed wskazanym elementem.
 - [ ] `hmi_File_AddControlAfter` — Dodaje kontrolkę za wskazanym elementem.
-- [ ] `hmi_File_RemoveControl` — Usuwa kontrolkę.
+- [x] `hmi_File_RemoveControl` — Usuwa kontrolkę.
 - [ ] `hmi_File_Beautify` — Formatuje źródło pliku.
-- [ ] `hmi_File_Open` — Otwiera plik w IDE.
+- [x] `hmi_File_Open` — Otwiera plik w IDE.
 - [ ] `hmi_File_Close` — Zamyka plik w IDE.
-- [ ] `hmi_File_IsOpen` — Sprawdza, czy plik jest otwarty.
-- [ ] `hmi_File_IsOpenAndReady` — Sprawdza gotowość otwartego pliku.
+- [x] `hmi_File_IsOpen` — Sprawdza, czy plik jest otwarty.
+- [x] `hmi_File_IsOpenAndReady` — Sprawdza gotowość otwartego pliku.
 - [ ] `hmi_Item_get_Name` — Czyta właściwość `Name`.
 - [ ] `hmi_Item_set_Name` — Ustawia właściwość `Name`.
 - [ ] `hmi_Item_get_PathName` — Czyta właściwość `PathName`.
 - [ ] `hmi_Item_get_Parent` — Czyta właściwość `Parent`.
 - [ ] `hmi_Item_get_ChildCount` — Czyta właściwość `ChildCount`.
 - [ ] `hmi_Item_get_Childs` — Czyta właściwość `Childs`.
-- [ ] `hmi_Item_Remove` — Usuwa wskazany element lub wpis.
+- [x] `hmi_Item_Remove` — Usuwa wskazany element lub wpis.
 - [ ] `hmi_Item_LookupChild` — Wyszukuje element potomny.
 - [ ] `hmi_Item_AddFolder` — Dodaje folder.
 - [ ] `hmi_Item_AddItem` — Dodaje element z szablonu.
@@ -129,7 +131,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 
 ### Kontrolki i atrybuty (26)
 
-- [ ] `hmi_Control_get_Attributes` — Czyta właściwość `Attributes`.
+- [x] `hmi_Control_get_Attributes` — Czyta właściwość `Attributes`.
 - [ ] `hmi_Control_ChangeAttribute` — Zmienia atrybut kontrolki.
 - [ ] `hmi_Control_ChangeAttributes` — Zmienia atrybuty kontrolki.
 - [ ] `hmi_Control_AddLocalization` — Dodaje lokalizację.
@@ -211,7 +213,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_GetHistorizeSettingsInstance` — Pobiera instancję `HistorizeSettings` do kolejnych wywołań.
 - [ ] `hmi_Project_GetRecordingSettingsInstance` — Pobiera instancję `RecordingSettings` do kolejnych wywołań.
 - [ ] `hmi_Project_AddView` — Dodaje widok.
-- [ ] `hmi_Project_AddContent` — Dodaje plik Content.
+- [x] `hmi_Project_AddContent` — Dodaje plik Content.
 - [ ] `hmi_Project_AddUserControl` — Dodaje User Control.
 - [ ] `hmi_Project_AddLocalization` — Dodaje lokalizację.
 - [ ] `hmi_Project_AddTheme` — Dodaje motyw.
