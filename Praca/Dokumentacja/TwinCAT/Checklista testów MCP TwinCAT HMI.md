@@ -21,7 +21,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
-**Próba 2026-12-04 — zbiorcze atrybuty:** `ChangeAttributes` zwróciło `true`, a `GetSource` potwierdził szerokość `240` i binding `%i%Dashboard_AlarmCount%/i%`. Odczyt `Control.Attributes` z pierwotnego uchwytu nadal pokazał poprzednie wartości `150` i `Textblock`. Odświeżanie uchwytu i złożony atrybut wymagają dalszych testów.
+**Próba 2026-12-04 — zbiorcze atrybuty:** `ChangeAttributes` zwróciło `true`, a `GetSource` potwierdził szerokość `240` i binding `%i%Dashboard_AlarmCount%/i%`. Odczyt `Control.Attributes` z pierwotnego uchwytu nadal pokazał poprzednie wartości `150` i `Textblock`. Ponowne `GetControl` zwróciło nowy uchwyt z aktualnymi wartościami `240` i `%i%Dashboard_AlarmCount%/i%`. Złożony atrybut wymaga dalszego testu.
 
 **Próba 2026-12-04:** dla nowo dodanej kontrolki `McpLabel` w testowym Content `GetControl` zwróciło uchwyt, a `ChangeAttribute(data-tchmi-text)` zwróciło `true`; odczyt źródła potwierdził zmianę. Kontrolkę i Content usunięto. `GetControl` w istniejącym dashboardzie nadal zwraca `null`, więc pełny scenariusz pozostaje otwarty.
 
