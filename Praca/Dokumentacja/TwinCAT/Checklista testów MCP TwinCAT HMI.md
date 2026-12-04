@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — konfiguracja:** `GetConfigValue(ScaleMode)` zwróciło `None`. `ChangeScaleMode(ScaleToFit)` i odczyt potwierdziły zmianę, następnie przywrócono i odczytano `None`. Motyw, locale oraz widok startowy pozostają do sprawdzenia.
+
 **Próba 2026-12-04 — zbiorcze atrybuty:** `ChangeAttributes` zwróciło `true`, a `GetSource` potwierdził szerokość `240` i binding `%i%Dashboard_AlarmCount%/i%`. Odczyt `Control.Attributes` z pierwotnego uchwytu nadal pokazał poprzednie wartości `150` i `Textblock`. Ponowne `GetControl` zwróciło nowy uchwyt z aktualnymi wartościami `240` i `%i%Dashboard_AlarmCount%/i%`. Złożony atrybut wymaga dalszego testu.
 
 **Próba 2026-12-04:** dla nowo dodanej kontrolki `McpLabel` w testowym Content `GetControl` zwróciło uchwyt, a `ChangeAttribute(data-tchmi-text)` zwróciło `true`; odczyt źródła potwierdził zmianę. Kontrolkę i Content usunięto. `GetControl` w istniejącym dashboardzie nadal zwraca `null`, więc pełny scenariusz pozostaje otwarty.
@@ -187,11 +189,11 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_AddLocalizationEntries` — Dodaje wpisy lokalizacji.
 - [ ] `hmi_Project_RemoveLocalizationEntry` — Usuwa wpis lokalizacji.
 - [ ] `hmi_Project_RemoveLocalizationEntries` — Usuwa wpisy lokalizacji.
-- [ ] `hmi_Project_GetConfigValue` — Pobiera wartość pola konfiguracji.
+- [x] `hmi_Project_GetConfigValue` — Pobiera wartość pola konfiguracji.
 - [ ] `hmi_Project_ChangeConfig` — Zmienia pole konfiguracji.
 - [ ] `hmi_Project_ChangeTheme` — Zmienia motyw.
 - [ ] `hmi_Project_ChangeLocale` — Zmienia ustawienie języka.
-- [ ] `hmi_Project_ChangeScaleMode` — Zmienia tryb skalowania.
+- [x] `hmi_Project_ChangeScaleMode` — Zmienia tryb skalowania.
 - [ ] `hmi_Project_ChangeStartupView` — Zmienia widok startowy.
 - [ ] `hmi_Project_ChangeWebsocketIntervalTime` — Zmienia interwał WebSocket.
 - [ ] `hmi_Project_ChangeWebsocketTimeout` — Zmienia limit czasu WebSocket.
