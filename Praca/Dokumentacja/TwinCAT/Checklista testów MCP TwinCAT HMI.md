@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04:** dla nowo dodanej kontrolki `McpLabel` w testowym Content `GetControl` zwróciło uchwyt, a `ChangeAttribute(data-tchmi-text)` zwróciło `true`; odczyt źródła potwierdził zmianę. Kontrolkę i Content usunięto. `GetControl` w istniejącym dashboardzie nadal zwraca `null`, więc pełny scenariusz pozostaje otwarty.
+
 **Próba 2026-12-04:** `AddContent` i `AddControl` utworzyły testowy Content i Textblock, odczytano 8 atrybutów, `RemoveControl` i `Item.Remove` zwróciły `true`. Widoczność w edytorze i utrwalenie po ponownym otwarciu nie zostały jeszcze sprawdzone. `GetControl` dla istniejącego `DashboardTitle` nadal zwraca `null` mimo `IsOpenAndReady=true`; `LastError` jest pusty.
 
 - [ ] Wyjaśnić przypadek, w którym `GetAllIdentifiers` zwrócił identyfikator, a `GetControl` dał `null`. Potwierdzić odczyt istniejącej kontrolki i jej atrybutów. **2026-12-04:** lista zawiera 94 identyfikatory, w tym `DashboardTitle` i `EnergyDashboard`, ale `GetControl` zwrócił `null` dla obu. Punkt pozostaje otwarty.
@@ -107,7 +109,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_File_SetSource` — Ustawia tekst źródłowy pliku.
 - [ ] `hmi_File_GetAllIdentifiers` — Pobiera identyfikatory kontrolek w pliku.
 - [ ] `hmi_File_GetChildIdentifiers` — Pobiera identyfikatory bezpośrednich dzieci.
-- [ ] `hmi_File_GetControl` — Pobiera kontrolkę. Dotychczasowa próba zwróciła `null`.
+- [x] `hmi_File_GetControl` — Pobiera kontrolkę. Dotychczasowa próba zwróciła `null`.
 - [x] `hmi_File_AddControl` — Dodaje kontrolkę.
 - [ ] `hmi_File_AddControlBefore` — Dodaje kontrolkę przed wskazanym elementem.
 - [ ] `hmi_File_AddControlAfter` — Dodaje kontrolkę za wskazanym elementem.
@@ -136,7 +138,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 ### Kontrolki i atrybuty (26)
 
 - [x] `hmi_Control_get_Attributes` — Czyta właściwość `Attributes`.
-- [ ] `hmi_Control_ChangeAttribute` — Zmienia atrybut kontrolki.
+- [x] `hmi_Control_ChangeAttribute` — Zmienia atrybut kontrolki.
 - [ ] `hmi_Control_ChangeAttributes` — Zmienia atrybuty kontrolki.
 - [ ] `hmi_Control_AddLocalization` — Dodaje lokalizację.
 - [ ] `hmi_Control_GetPermissions` — Pobiera uprawnienia kontrolki.
@@ -204,7 +206,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_GetLocalizationEntryInstance` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
 - [ ] `hmi_Project_GetLocalizationEntryInstance_2` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
 - [ ] `hmi_Project_GetControlAttributeInstance` — Pobiera instancję `ControlAttribute` do kolejnych wywołań.
-- [ ] `hmi_Project_GetControlAttributeInstance_2` — Pobiera instancję `ControlAttribute` do kolejnych wywołań.
+- [x] `hmi_Project_GetControlAttributeInstance_2` — Pobiera instancję `ControlAttribute` do kolejnych wywołań.
 - [ ] `hmi_Project_GetControlAccessRightInstance` — Pobiera instancję `ControlAccessRight` do kolejnych wywołań.
 - [ ] `hmi_Project_GetFilePermissionInstance` — Pobiera instancję `FilePermission` do kolejnych wywołań.
 - [ ] `hmi_Project_GetMappedSymbolInstance` — Pobiera instancję `MappedSymbol` do kolejnych wywołań.
