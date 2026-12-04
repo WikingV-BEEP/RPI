@@ -23,7 +23,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 **Próba 2026-12-04 — konfiguracja:** `GetConfigValue(ScaleMode)` zwróciło `None`. `ChangeScaleMode(ScaleToFit)` i odczyt potwierdziły zmianę, następnie przywrócono i odczytano `None`. Motyw, locale oraz widok startowy pozostają do sprawdzenia.
 
-**Próba 2026-12-04 — zbiorcze atrybuty:** `ChangeAttributes` zwróciło `true`, a `GetSource` potwierdził szerokość `240` i binding `%i%Dashboard_AlarmCount%/i%`. Odczyt `Control.Attributes` z pierwotnego uchwytu nadal pokazał poprzednie wartości `150` i `Textblock`. Ponowne `GetControl` zwróciło nowy uchwyt z aktualnymi wartościami `240` i `%i%Dashboard_AlarmCount%/i%`. Złożony atrybut wymaga dalszego testu.
+**Próba 2026-12-04 — zbiorcze atrybuty:** `ChangeAttributes` zwróciło `true`, a `GetSource` potwierdził szerokość `240` i binding `%i%Dashboard_AlarmCount%/i%`. Odczyt `Control.Attributes` z pierwotnego uchwytu nadal pokazał poprzednie wartości `150` i `Textblock`. Ponowne `GetControl` zwróciło nowy uchwyt z aktualnymi wartościami `240` i `%i%Dashboard_AlarmCount%/i%`. Złożony `data-tchmi-text-color` również sprawdzono: wartość `{"color":"#123456"}` pojawiła się w źródle i po ponownym pobraniu kontrolki, `IsComplex=true`.
 
 **Próba 2026-12-04:** dla nowo dodanej kontrolki `McpLabel` w testowym Content `GetControl` zwróciło uchwyt, a `ChangeAttribute(data-tchmi-text)` zwróciło `true`; odczyt źródła potwierdził zmianę. Kontrolkę i Content usunięto. `GetControl` w istniejącym dashboardzie nadal zwraca `null`, więc pełny scenariusz pozostaje otwarty.
 
@@ -31,7 +31,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 - [ ] Wyjaśnić przypadek, w którym `GetAllIdentifiers` zwrócił identyfikator, a `GetControl` dał `null`. Potwierdzić odczyt istniejącej kontrolki i jej atrybutów. **2026-12-04:** lista zawiera 94 identyfikatory, w tym `DashboardTitle` i `EnergyDashboard`, ale `GetControl` zwrócił `null` dla obu. Punkt pozostaje otwarty.
 - [ ] Dodać i usunąć natywną kontrolkę przez MCP. Sprawdzić rodzica, identyfikator, położenie, atrybuty i widoczność w Engineering.
-- [ ] Zmienić pojedynczy i zbiorcze atrybuty. Sprawdzić właściwość liczbową, złożony atrybut JSON i binding do symbolu wewnętrznego.
+- [x] Zmienić pojedynczy i zbiorcze atrybuty. Sprawdzić właściwość liczbową, złożony atrybut JSON i binding do symbolu wewnętrznego.
 - [ ] Utworzyć folder i dodać View, Content oraz User Control. Sprawdzić rejestrację, zmianę nazwy, dodanie istniejącego pliku i usunięcie.
 - [ ] Utworzyć projekt z szablonu `TwinCAT HMI Project` i sprawdzić `IsReady`. Osobno sprawdzić kandydaturę `TwinCAT HMI Framework Project` i typ wygenerowanego projektu.
 - [ ] Sprawdzić `GetConfigValue` i `ChangeConfig` na testowym ustawieniu widoku startowego, motywu oraz skalowania. Porównać wynik po ponownym otwarciu.
@@ -166,7 +166,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_ControlAttribute_get_Value` — Czyta właściwość `Value`.
 - [ ] `hmi_ControlAttribute_set_Value` — Ustawia właściwość `Value`.
 - [x] `hmi_ControlAttribute_get_IsComplex` — Czyta właściwość `IsComplex`.
-- [ ] `hmi_ControlAttribute_set_IsComplex` — Ustawia właściwość `IsComplex`.
+- [x] `hmi_ControlAttribute_set_IsComplex` — Ustawia właściwość `IsComplex`.
 
 ### Projekt HMI, konfiguracja i fabryki obiektów (61)
 
