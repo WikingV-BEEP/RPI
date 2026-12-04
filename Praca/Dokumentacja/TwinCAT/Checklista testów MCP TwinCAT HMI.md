@@ -41,6 +41,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 3. Build i podgląd
 
+**2026-12-04 — serwer testowy:** lokalny serwer HMI na porcie 1010 odpowiadał HTTP 401 przed logowaniem. Po logowaniu przez WebSocket i użyciu otrzymanej sesji odpowiedział HTTP 200. To potwierdza dostęp do serwera, a nie działanie narzędzi publikacji MCP.
+
 **Próba 2026-12-04:** dla `TcHmiProject1` `IsReady=true`, `Build(Debug, false)=true`, `LastError` pusty. `SaveAllFiles` zakończyło się, a ponowny `GetSource` miał tę samą sumę kontrolną. Przypadek błędnego buildu i ponowne otwarcie pozostają do sprawdzenia.
 
 - [ ] Uruchomić `hmi_Project_Build` dla poprawnego projektu i projektu z celowym błędem. Porównać zwrócone wartości, `LastError` i diagnostykę Engineering.
