@@ -63,7 +63,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 5. Pozostałe obszary i odporność
 
-**Próba 2026-12-04 — walidacja profilu:** tymczasowy obiekt profilu otrzymał adres lokalnego serwera, użytkownika i hasło. Odczyt adresu i użytkownika był zgodny, a argument hasła był obecny w procesie. `IsValidPublishProfile_2` zwróciło `false`. `LastError` zawierał `ArgumentNullException` dla parametru `password`; przyczyna i pochodzenie błędu wymagają dalszego ustalenia. Niezależne logowanie WebSocket do serwera i żądanie HTTP z sesją zakończyły się kodem 200. Publikacji nie wykonywano.
+**Próba 2026-12-04 — walidacja profilu:** tymczasowy obiekt profilu otrzymał adres lokalnego serwera, użytkownika i hasło. Odczyt adresu i użytkownika był zgodny, a argument hasła był obecny w procesie. `IsValidPublishProfile_2` zwróciło `false`. `LastError` zawierał `ArgumentNullException` dla parametru `password`; przyczyna i pochodzenie błędu wymagają dalszego ustalenia. Niezależne logowanie WebSocket do serwera i żądanie HTTP z sesją zakończyły się kodem 200. Ustawienie właściwości utworzyło profil w `tchmipublish.config.json` wraz z hasłem w polu `encryptedTcHmiServerPassword` — jego wartość była taka sama jak wprowadzony tekst. Profil usunięto przez MCP, po teście plik nie zawiera profilów i według Git nie ma zmian. Nie podawaj sekretów tej metodzie bez wyjaśnienia zachowania; publikacji nie wykonywano.
 
 **Próba 2026-12-04 — lokalizacja:** `AddLocalizationEntry` dodało testowy klucz do plików `en` i `de`, a `RemoveLocalizationEntry` usunęło go z obu. Po teście pliki lokalizacji nie miały zmian według Git. Zmiana tekstu i NuGet pozostają do sprawdzenia.
 
@@ -473,7 +473,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Profile_set_SocketTimeout` — Ustawia właściwość `SocketTimeout`.
 - [x] `hmi_Profile_get_ServerUsername` — Czyta właściwość `ServerUsername`.
 - [x] `hmi_Profile_set_ServerUsername` — Ustawia właściwość `ServerUsername`.
-- [x] `hmi_Profile_set_ServerPassword` — Ustawia właściwość `ServerPassword`.
+- [ ] `hmi_Profile_set_ServerPassword` — Ustawia właściwość `ServerPassword`.
 - [ ] `hmi_Profile_get_ClientCertificateCN` — Czyta właściwość `ClientCertificateCN`.
 - [ ] `hmi_Profile_set_ClientCertificateCN` — Ustawia właściwość `ClientCertificateCN`.
 - [ ] `hmi_Profile_get_UseClientCertificate` — Czyta właściwość `UseClientCertificate`.
