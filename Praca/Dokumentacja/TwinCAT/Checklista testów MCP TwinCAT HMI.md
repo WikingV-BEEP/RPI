@@ -33,6 +33,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 3. Build i podgląd
 
+**Próba 2026-12-04:** dla `TcHmiProject1` `IsReady=true`, `Build(Debug, false)=true`, `LastError` pusty. `SaveAllFiles` zakończyło się, a ponowny `GetSource` miał tę samą sumę kontrolną. Przypadek błędnego buildu i ponowne otwarcie pozostają do sprawdzenia.
+
 - [ ] Uruchomić `hmi_Project_Build` dla poprawnego projektu i projektu z celowym błędem. Porównać zwrócone wartości, `LastError` i diagnostykę Engineering.
 - [ ] Sprawdzić `Clean` i ponowny build oraz obecność zmienionego Content w plikach wynikowych.
 - [ ] Otworzyć podgląd przez MCP. Sprawdzić widok i odczyt wartości symboli na desktopie oraz przy szerokości telefonu. Wcześniejszy build z MSBuild przeszedł, a próba przeglądarkowa zatrzymała się na WebSocket. Te wyniki nie potwierdzają działania MCP Build ani LiveView.
@@ -70,7 +72,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Automation_get_Version` — Czyta właściwość `Version`.
 - [ ] `hmi_Automation_set_Version` — Ustawia właściwość `Version`.
 - [ ] `hmi_Automation_SuppressUi` — Ustawia tłumienie interfejsu Engineering.
-- [ ] `hmi_Automation_SaveAllFiles` — Zapisuje wszystkie pliki sesji.
+- [x] `hmi_Automation_SaveAllFiles` — Zapisuje wszystkie pliki sesji.
 - [ ] `hmi_Automation_CloseSolution` — Zamyka rozwiązanie.
 - [ ] `hmi_Automation_GetProcessId` — Pobiera PID procesu Engineering.
 - [x] `hmi_Automation_GetProjects` — Pobiera projekty rozwiązania przez DTE.
@@ -161,10 +163,10 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 ### Projekt HMI, konfiguracja i fabryki obiektów (61)
 
 - [ ] `hmi_Project_ToggleSubscriptionMode` — Ustawia tryb subskrypcji projektu.
-- [ ] `hmi_Project_IsReady` — Sprawdza gotowość projektu.
+- [x] `hmi_Project_IsReady` — Sprawdza gotowość projektu.
 - [ ] `hmi_Project_ShowInBrowser` — Otwiera podgląd w przeglądarce.
 - [ ] `hmi_Project_RefreshSymbols` — Odświeża symbole.
-- [ ] `hmi_Project_Build` — Buduje projekt w podanej konfiguracji rozwiązania.
+- [x] `hmi_Project_Build` — Buduje projekt w podanej konfiguracji rozwiązania.
 - [ ] `hmi_Project_Clean` — Czyści wynik budowania projektu.
 - [ ] `hmi_Project_GetPublishProfile` — Pobiera profil publikacji.
 - [ ] `hmi_Project_IsValidPublishProfile` — Sprawdza poprawność profilu publikacji.
