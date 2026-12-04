@@ -77,6 +77,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 5. Pozostałe obszary i odporność
 
+**Próba 2026-12-04 — błędne uchwyty:** nieznany uchwyt w `Item_get_Name` zwrócił `isError=true` z komunikatem o braku klucza. Uchwyt projektu przekazany do `File_GetSource` zwrócił `isError=true` i `Object does not match target type`. Wygaśnięcie uchwytu po restarcie wymaga osobnego sprawdzenia.
+
 **Próba 2026-12-04 — GetUser/GetGroup:** `GetGroup` odnalazło `__SystemAdministrators`. `Group.GetUsers(TcHmiUserManagement)` wskazało użytkownika `__SystemAdministrator`, natomiast `Permissions.GetUser` dla tej samej domeny i nazwy zwróciło `null`; ogólna lista `Users` była pusta. Przyczyna rozbieżności pozostaje do sprawdzenia.
 
 **Próba 2026-12-04 — odczyt uprawnień i receptur:** MCP zwróciło domenę `TcHmiUserManagement`, 4 grupy, 0 użytkowników w liście ogólnej i 0 receptur/typów. Z pierwszej grupy pobrano nazwę, stan, prawa plików i symboli oraz listę użytkowników. Puste wyniki nie potwierdzają działania odczytu istniejących receptur ani użytkownika z listy ogólnej.
