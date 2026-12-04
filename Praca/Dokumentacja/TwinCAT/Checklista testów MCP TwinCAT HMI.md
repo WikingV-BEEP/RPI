@@ -23,6 +23,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Obiekt lokalizacji 2026-12-04:** oba przeciążenia `GetLocalizationEntryInstance` zwróciły obiekt; settery i gettery nazwy oraz wartości przekazały `McpDetachedTest_1204` i `tekst testowy`. Test w pamięci, bez dodawania do projektu.
+
 **Odczyty 2026-12-04:** Automation.Version=1, PID=24568; `IsPublishRunning=false`; dwa źródła NuGet. `Childs` zwróciło 16 elementów z możliwymi do odczytu nazwami, przy `ChildCount=17`. `LookupChild`, `get_DteProjectItem` i `GetHmiFile` wykorzystano do odczytu i kontrolowanego przywrócenia konfiguracji; `GetAllIdentifiers` odczytało 42 identyfikatory widoku diagnostycznego.
 
 **Próba 2026-12-04 — właściwości i usuwanie symbolu:** dla tymczasowego symbolu settery `Persist` i `IsReadonly` zmieniły wartości odczytywane z obiektu. Ponowne `AddInternalSymbol` nie zaktualizowało poprzedniego wpisu; potrzebne były dwa wywołania usuwania, oba zwróciły `false`, choć ostatecznie symbol zniknął. Odczyt konfiguracji z dysku potwierdził brak symbolu testowego; 15 symbolów `Diag_*` i 27 `Dashboard_*` pozostało. Nie potwierdzono trwałego zapisu zmian setterów.
@@ -253,8 +255,8 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_Project_GetRecipeInterface` — Udostępnia interfejs `Recipe`.
 - [ ] `hmi_Project_GetControlInstance` — Pobiera instancję `Control` do kolejnych wywołań.
 - [x] `hmi_Project_GetProfileInstance` — Pobiera instancję `Profile` do kolejnych wywołań.
-- [ ] `hmi_Project_GetLocalizationEntryInstance` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
-- [ ] `hmi_Project_GetLocalizationEntryInstance_2` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
+- [x] `hmi_Project_GetLocalizationEntryInstance` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
+- [x] `hmi_Project_GetLocalizationEntryInstance_2` — Pobiera instancję `LocalizationEntry` do kolejnych wywołań.
 - [ ] `hmi_Project_GetControlAttributeInstance` — Pobiera instancję `ControlAttribute` do kolejnych wywołań.
 - [x] `hmi_Project_GetControlAttributeInstance_2` — Pobiera instancję `ControlAttribute` do kolejnych wywołań.
 - [ ] `hmi_Project_GetControlAccessRightInstance` — Pobiera instancję `ControlAccessRight` do kolejnych wywołań.
@@ -282,10 +284,10 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 
 - [ ] `hmi_LocalizationEntry_get_ProjectContext` — Czyta właściwość `ProjectContext`.
 - [ ] `hmi_LocalizationEntry_set_ProjectContext` — Ustawia właściwość `ProjectContext`.
-- [ ] `hmi_LocalizationEntry_get_Name` — Czyta właściwość `Name`.
-- [ ] `hmi_LocalizationEntry_set_Name` — Ustawia właściwość `Name`.
-- [ ] `hmi_LocalizationEntry_get_Value` — Czyta właściwość `Value`.
-- [ ] `hmi_LocalizationEntry_set_Value` — Ustawia właściwość `Value`.
+- [x] `hmi_LocalizationEntry_get_Name` — Czyta właściwość `Name`.
+- [x] `hmi_LocalizationEntry_set_Name` — Ustawia właściwość `Name`.
+- [x] `hmi_LocalizationEntry_get_Value` — Czyta właściwość `Value`.
+- [x] `hmi_LocalizationEntry_set_Value` — Ustawia właściwość `Value`.
 - [ ] `hmi_LocalizationItem_get_DteProjectItem` — Czyta właściwość `DteProjectItem`.
 - [ ] `hmi_LocalizationItem_get_Entries` — Czyta właściwość `Entries`.
 - [ ] `hmi_LocalizationItem_AddEdit` — Dodaje lub aktualizuje wpis językowy.
