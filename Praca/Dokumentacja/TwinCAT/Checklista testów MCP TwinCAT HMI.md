@@ -11,7 +11,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 - [x] Uruchomić serwer, wykonać handshake i pobrać katalog `tools/list`.
 - [x] Wybrać otwartą sesję po pełnej ścieżce rozwiązania, pobrać projekty DTE i projekt HMI.
 - [x] Odczytać widok startowy przez `hmi_File_GetSource` na `TwinCAT Project1`.
-- [ ] Pobrać uchwyt testowego `.content` i zapisać jego stan początkowy przez `hmi_File_GetSource`.
+- [x] Pobrać uchwyt testowego `.content` i zapisać jego stan początkowy przez `hmi_File_GetSource`. **2026-12-04:** `Pages/EnergyDashboard.content`, 81 409 znaków, SHA-256 `76cff85386cfe2c4ac11d4f8b847b3172c8ee971f27c46e093214015b7ddcdb9`; kopia w `examples/native-dashboard-staging/mcp-test-baseline.content`.
 - [x] Zmienić tekst jednej kontrolki przez `hmi_File_SetSource`. Odczytać źródło ponownie i sprawdzić, czy diff zawiera tylko tę zmianę. **2026-12-04:** `DashboardTitle` w `Pages/EnergyDashboard.content`: `Dashboard` → `Dashboard energii`. `SetSource` zwróciło `true`, a ponowny `GetSource` zgadzał się znak w znak z oczekiwaną treścią. Zmiana była widoczna także na dysku bez wywoływania `SaveAllFiles`.
 - [ ] Sprawdzić tę samą zmianę w edytorze graficznym Engineering i edytorze właściwości.
 - [ ] Zapisać przez `hmi_Automation_SaveAllFiles`. Porównać zawartość na dysku i powtórzyć odczyt po ponownym otwarciu projektu.
@@ -21,7 +21,7 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
-- [ ] Wyjaśnić przypadek, w którym `GetAllIdentifiers` zwrócił identyfikator, a `GetControl` dał `null`. Potwierdzić odczyt istniejącej kontrolki i jej atrybutów.
+- [ ] Wyjaśnić przypadek, w którym `GetAllIdentifiers` zwrócił identyfikator, a `GetControl` dał `null`. Potwierdzić odczyt istniejącej kontrolki i jej atrybutów. **2026-12-04:** lista zawiera 94 identyfikatory, w tym `DashboardTitle` i `EnergyDashboard`, ale `GetControl` zwrócił `null` dla obu. Punkt pozostaje otwarty.
 - [ ] Dodać i usunąć natywną kontrolkę przez MCP. Sprawdzić rodzica, identyfikator, położenie, atrybuty i widoczność w Engineering.
 - [ ] Zmienić pojedynczy i zbiorcze atrybuty. Sprawdzić właściwość liczbową, złożony atrybut JSON i binding do symbolu wewnętrznego.
 - [ ] Utworzyć folder i dodać View, Content oraz User Control. Sprawdzić rejestrację, zmianę nazwy, dodanie istniejącego pliku i usunięcie.
