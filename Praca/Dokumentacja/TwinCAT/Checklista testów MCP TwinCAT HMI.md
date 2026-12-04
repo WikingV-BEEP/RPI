@@ -57,6 +57,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 4. Symbole i serwer
 
+**Próba 2026-12-04 — istniejący symbol:** `Diag_Group1State` odczytano jako typ `String`, wartość `Run`, `Persist=false`, `IsReadonly=false`. `GetDefaultValueJson` zwróciło poprawny tekst JSON `\"Run\"`.
+
 **Próba 2026-12-04 — zmiana wartości:** na tymczasowym symbolu `McpInternalCheck_1204` `set_DefaultValue` zmieniło odczyt tego samego uchwytu z `42` na `77`, lecz nowy `GetInternalSymbol` zwrócił `42`. `RemoveInternalSymbol=false`, po czym `GetInternalSymbol=null`. Setter obiektu nie potwierdził trwałej zmiany konfiguracji. Nie odhaczono pełnego scenariusza.
 
 **Próba 2026-12-04:** utworzono `McpTest_20261204_1325`, odczytano typ `Number` i wartość `42`. `RemoveInternalSymbol` zwróciło `false`, ale ponowny `GetInternalSymbol` zwrócił `null` i symbol nie występuje w pliku konfiguracji. Semantyka wyniku usuwania wymaga wyjaśnienia. Przypadek zmiany i ponownego otwarcia pozostaje otwarty.
@@ -292,12 +294,12 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_InternalSymbol_set_Datatype` — Ustawia właściwość `Datatype`.
 - [x] `hmi_InternalSymbol_get_DefaultValue` — Czyta właściwość `DefaultValue`.
 - [x] `hmi_InternalSymbol_set_DefaultValue` — Ustawia właściwość `DefaultValue`.
-- [ ] `hmi_InternalSymbol_get_Persist` — Czyta właściwość `Persist`.
+- [x] `hmi_InternalSymbol_get_Persist` — Czyta właściwość `Persist`.
 - [ ] `hmi_InternalSymbol_set_Persist` — Ustawia właściwość `Persist`.
-- [ ] `hmi_InternalSymbol_get_IsReadonly` — Czyta właściwość `IsReadonly`.
+- [x] `hmi_InternalSymbol_get_IsReadonly` — Czyta właściwość `IsReadonly`.
 - [ ] `hmi_InternalSymbol_set_IsReadonly` — Ustawia właściwość `IsReadonly`.
 - [ ] `hmi_InternalSymbol_SetDefaultValueJson` — Ustawia wartość domyślną w formacie JSON.
-- [ ] `hmi_InternalSymbol_GetDefaultValueJson` — Pobiera wartość domyślną w formacie JSON.
+- [x] `hmi_InternalSymbol_GetDefaultValueJson` — Pobiera wartość domyślną w formacie JSON.
 - [ ] `hmi_MappedSymbol_get_ProjectContext` — Czyta właściwość `ProjectContext`.
 - [ ] `hmi_MappedSymbol_set_ProjectContext` — Ustawia właściwość `ProjectContext`.
 - [ ] `hmi_MappedSymbol_get_Domain` — Czyta właściwość `Domain`.
