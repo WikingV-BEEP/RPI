@@ -162,7 +162,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_File_AddControlBefore` — Dodaje kontrolkę przed wskazanym elementem.
 - [x] `hmi_File_AddControlAfter` — Dodaje kontrolkę za wskazanym elementem.
 - [x] `hmi_File_RemoveControl` — Usuwa kontrolkę.
-- [ ] `hmi_File_Beautify` — Formatuje źródło pliku.
+- [ ] `hmi_File_Beautify` — Formatuje źródło pliku. **2026-12-04:** dla testowego Content wywołanie bez błędu zmieniło źródło ze 170 na 330 znaków, ale odczyt nadal miał jedną linię; nie potwierdzono poprawności formatowania. Plik usunięto i wyczyszczono jego wpis konfiguracji przez MCP; `Remove` zwróciło `false`.
 - [x] `hmi_File_Open` — Otwiera plik w IDE.
 - [x] `hmi_File_Close` — Zamyka plik w IDE.
 - [x] `hmi_File_IsOpen` — Sprawdza, czy plik jest otwarty.
