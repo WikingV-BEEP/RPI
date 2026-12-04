@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — motyw, locale i start:** `ChangeTheme` zmieniło `Base` na `Base-Dark`, po czym przywrócono `Base`. `ChangeStartupView` zmieniło `KaletaDiagnostic.view` na `Dashboard.view`, po czym przywrócono `KaletaDiagnostic.view`; każdy wynik potwierdzono przez `GetConfigValue`. `ChangeLocale(en)` zakończyło się bez wyjątku, ale odczyt pozostał `client`; przywrócono `client`. Trwałość po ponownym otwarciu nie została sprawdzona.
+
 **Próba 2026-12-04 — AddView:** `AddView` z `McpTestView_1204.view` zwróciło uchwyt, `LookupChild` znalazło widok i `GetSource` potwierdziło identyfikator. `Item.Remove=true` i zapis usunęły plik, ale pozostawiły wpis w `tchmiconfig.json`. Usunięto go przez MCP z kontrolą, że pozostała konfiguracja się nie zmieniła. Poprzedni wynik dla ścieżki bez rozszerzenia wymaga osobnego wyjaśnienia.
 
 **Próba 2026-12-04 — tworzenie elementów:** `AddFolder`, `AddContent` i `AddUserControl` zwróciły uchwyty, źródła Content i User Control zawierały oczekiwane identyfikatory. `AddView` zwróciło `null`, ale w konfiguracji pojawił się wpis `McpView.view.view`. `Item.Remove` dla folderu zwróciło `true`, lecz po zapisie trzy wpisy w `tchmiconfig.json` pozostały. Usunięto je przez `GetSource` / `SetSource`, potwierdzając zgodność pozostałej konfiguracji i zachowanie 27 symboli dashboardu. `AddView` i sprzątanie wpisów wymagają dalszego sprawdzenia.
@@ -203,10 +205,10 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_RemoveLocalizationEntries` — Usuwa wpisy lokalizacji.
 - [x] `hmi_Project_GetConfigValue` — Pobiera wartość pola konfiguracji.
 - [ ] `hmi_Project_ChangeConfig` — Zmienia pole konfiguracji.
-- [ ] `hmi_Project_ChangeTheme` — Zmienia motyw.
+- [x] `hmi_Project_ChangeTheme` — Zmienia motyw.
 - [ ] `hmi_Project_ChangeLocale` — Zmienia ustawienie języka.
 - [x] `hmi_Project_ChangeScaleMode` — Zmienia tryb skalowania.
-- [ ] `hmi_Project_ChangeStartupView` — Zmienia widok startowy.
+- [x] `hmi_Project_ChangeStartupView` — Zmienia widok startowy.
 - [ ] `hmi_Project_ChangeWebsocketIntervalTime` — Zmienia interwał WebSocket.
 - [ ] `hmi_Project_ChangeWebsocketTimeout` — Zmienia limit czasu WebSocket.
 - [ ] `hmi_Project_ChangeWebsocketSystemTimeout` — Zmienia systemowy limit czasu WebSocket.
