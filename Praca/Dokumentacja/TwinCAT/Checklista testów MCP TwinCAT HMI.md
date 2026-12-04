@@ -274,7 +274,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [x] `hmi_Project_AddInternalSymbol` — Dodaje symbol wewnętrzny.
 - [x] `hmi_Project_GetInternalSymbol` — Pobiera symbol wewnętrzny.
 - [ ] `hmi_Project_RemoveInternalSymbol` — Usuwa symbol wewnętrzny.
-- [ ] `hmi_Project_RemoveInternalSymbol_2` — Usuwa symbol wewnętrzny.
+- [ ] `hmi_Project_RemoveInternalSymbol_2` — Usuwa symbol wewnętrzny. **2026-12-04:** dla symbolu testowego zwróciło `false`, mimo że kolejne `GetInternalSymbol` potwierdziło jego brak także po zapisie. Przed dodaniem zmieniono `DefaultValue` z 42 na 77, a odczyt dodanego symbolu zwrócił 77.
 
 ### Lokalizacje (11)
 
