@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — tworzenie elementów:** `AddFolder`, `AddContent` i `AddUserControl` zwróciły uchwyty, źródła Content i User Control zawierały oczekiwane identyfikatory. `AddView` zwróciło `null`, ale w konfiguracji pojawił się wpis `McpView.view.view`. `Item.Remove` dla folderu zwróciło `true`, lecz po zapisie trzy wpisy w `tchmiconfig.json` pozostały. Usunięto je przez `GetSource` / `SetSource`, potwierdzając zgodność pozostałej konfiguracji i zachowanie 27 symboli dashboardu. `AddView` i sprzątanie wpisów wymagają dalszego sprawdzenia.
+
 **Próba 2026-12-04 — konfiguracja:** `GetConfigValue(ScaleMode)` zwróciło `None`. `ChangeScaleMode(ScaleToFit)` i odczyt potwierdziły zmianę, następnie przywrócono i odczytano `None`. Motyw, locale oraz widok startowy pozostają do sprawdzenia.
 
 **Próba 2026-12-04 — zbiorcze atrybuty:** `ChangeAttributes` zwróciło `true`, a `GetSource` potwierdził szerokość `240` i binding `%i%Dashboard_AlarmCount%/i%`. Odczyt `Control.Attributes` z pierwotnego uchwytu nadal pokazał poprzednie wartości `150` i `Textblock`. Ponowne `GetControl` zwróciło nowy uchwyt z aktualnymi wartościami `240` i `%i%Dashboard_AlarmCount%/i%`. Złożony `data-tchmi-text-color` również sprawdzono: wartość `{"color":"#123456"}` pojawiła się w źródle i po ponownym pobraniu kontrolki, `IsComplex=true`.
@@ -131,7 +133,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Item_get_Childs` — Czyta właściwość `Childs`.
 - [x] `hmi_Item_Remove` — Usuwa wskazany element lub wpis.
 - [ ] `hmi_Item_LookupChild` — Wyszukuje element potomny.
-- [ ] `hmi_Item_AddFolder` — Dodaje folder.
+- [x] `hmi_Item_AddFolder` — Dodaje folder.
 - [ ] `hmi_Item_AddItem` — Dodaje element z szablonu.
 - [ ] `hmi_Item_AddItem_2` — Dodaje element z szablonu.
 - [ ] `hmi_Item_AddExistingItem` — Dodaje istniejący element.
@@ -224,7 +226,7 @@ Wszystkie 388 nazw z aktualnego `tools/list`, w tym przeciążenia i akcesory w�
 - [ ] `hmi_Project_GetRecordingSettingsInstance` — Pobiera instancję `RecordingSettings` do kolejnych wywołań.
 - [ ] `hmi_Project_AddView` — Dodaje widok.
 - [x] `hmi_Project_AddContent` — Dodaje plik Content.
-- [ ] `hmi_Project_AddUserControl` — Dodaje User Control.
+- [x] `hmi_Project_AddUserControl` — Dodaje User Control.
 - [ ] `hmi_Project_AddLocalization` — Dodaje lokalizację.
 - [ ] `hmi_Project_AddTheme` — Dodaje motyw.
 - [x] `hmi_Project_AddInternalSymbol` — Dodaje symbol wewnętrzny.
