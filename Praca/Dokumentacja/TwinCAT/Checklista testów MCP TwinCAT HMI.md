@@ -21,6 +21,8 @@ Zaznacz punkt po porównaniu wyniku z oczekiwanym stanem w Engineering. Przy zap
 
 ## 2. Kontrolki, pliki i konfiguracja
 
+**Próba 2026-12-04 — ChangeLocale:** powtórzenie z `de` nie zgłosiło wyjątku, ale `GetConfigValue(Locale)` nadal zwróciło `client`. Przywrócono wartość początkową `client`. Odczyt i znaczenie zmiany wymagają dalszej diagnozy.
+
 **Próba 2026-12-04 — plik tekstowy:** `AddFolder` i `AddItem_2(GeneralBlankText, McpNote)` zwróciły uchwyty. Plik otrzymał nazwę `McpNote.text.txt` (podwójne rozszerzenie — do wyjaśnienia). `set_Name` zmieniło ją na `McpRenamed.txt`, `LookupChild` znalazło nową nazwę, a `DeleteChild` i `Item.Remove` zwróciły `true`; ponowny `LookupChild` potwierdził brak pliku i folderu.
 
 **Próba 2026-12-04 — kolejność kontrolek:** na tymczasowym Content dodano `McpMiddle`, `McpBefore` przez `AddControlBefore` i `McpAfter` przez `AddControlAfter`. `GetChildIdentifiers` oraz `GetSource` potwierdziły kolejność Before → Middle → After. Po `Item.Remove` i zapisie plik został usunięty, ale pozostał wpis `content` w konfiguracji; usunięto go przez MCP z kontrolą pozostałej konfiguracji.
